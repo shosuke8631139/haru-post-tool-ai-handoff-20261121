@@ -10,6 +10,23 @@ OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
     {
+        "id": "itayomi-dojo",
+        "file": "板読み道場_投稿セット.md",
+        "title": "板読み道場：株の「板」をAIで練習ツールにした話",
+        "sourceTitle": "練習ツール：板読み道場（AIで自作）",
+        "sourceUrl": "https://itayomi-dojo.netlify.app/",
+        "sourceLabel": "板読み道場を開く",
+        "updatedAt": "2026年11月29日",
+        "images": [
+            ("板は行列", "板読み道場_画像_板は行列.png"),
+            ("黄色く光ったら注意", "板読み道場_画像_黄色く光る.png"),
+        ],
+        "video": "板読み道場_ショート動画.mp4",
+        "poster": "板読み道場_ポスター.png",
+        "videoLabel": "板読み道場・紹介ショート 60秒",
+        "videoDuration": "60秒",
+    },
+    {
         "id": "nikkei-future",
         "file": "日本株の未来_投稿セット.md",
         "title": "藤野英人『「日経平均10万円」時代に備えろ』",
@@ -445,8 +462,18 @@ def build_post(config: dict) -> dict:
 
     post_asset_dir = ASSET_DIR / config["id"]
     post_asset_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(ROOT / "outputs" / config["personal"], post_asset_dir / "personal.png")
-    shutil.copy2(ROOT / "outputs" / config["studio"], post_asset_dir / "studio.png")
+    if config.get("images"):
+        images = []
+        for i, (label, name) in enumerate(config["images"], 1):
+            shutil.copy2(ROOT / "outputs" / name, post_asset_dir / f"image{i}.png")
+            images.append({"label": label, "src": f"assets/{config['id']}/image{i}.png"})
+    else:
+        shutil.copy2(ROOT / "outputs" / config["personal"], post_asset_dir / "personal.png")
+        shutil.copy2(ROOT / "outputs" / config["studio"], post_asset_dir / "studio.png")
+        images = [
+            {"label": "個人アカウント用", "src": f"assets/{config['id']}/personal.png"},
+            {"label": "ダンススタジオ用", "src": f"assets/{config['id']}/studio.png"},
+        ]
 
     videos = []
     if config.get("video"):
@@ -482,10 +509,8 @@ def build_post(config: dict) -> dict:
         "mediumPost": medium_post,
         "xPost": x_post,
         "hashtags": hashtags,
-        "images": [
-            {"label": "個人アカウント用", "src": f"assets/{config['id']}/personal.png"},
-            {"label": "ダンススタジオ用", "src": f"assets/{config['id']}/studio.png"},
-        ],
+        **({"sourceLabel": config["sourceLabel"]} if config.get("sourceLabel") else {}),
+        "images": images,
         "video": videos[0] if videos else None,
         "videos": videos,
     }

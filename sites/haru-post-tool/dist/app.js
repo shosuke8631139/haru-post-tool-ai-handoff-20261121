@@ -153,7 +153,7 @@ function renderPost(data, allItems) {
       <div class="meta">作成：${escapeHtml(data.updatedAt)}</div>
       <h2>${escapeHtml(data.title)}</h2>
       <div class="meta">${escapeHtml(data.sourceTitle)}</div>
-      <a class="source-link" href="${data.sourceUrl}" target="_blank" rel="noopener">YouTubeの参考動画を開く</a>
+      <a class="source-link" href="${data.sourceUrl}" target="_blank" rel="noopener">${escapeHtml(data.sourceLabel || 'YouTubeの参考動画を開く')}</a>
     </section>
 
     <nav class="quick-nav" aria-label="ページ内メニュー">
