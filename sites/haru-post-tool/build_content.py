@@ -10,6 +10,24 @@ OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
     {
+        "id": "nikkei-future",
+        "file": "日本株の未来_投稿セット.md",
+        "title": "藤野英人『「日経平均10万円」時代に備えろ』",
+        "sourceTitle": "参考動画：藤野英人『「日経平均10万円」時代に備えろ』本要約",
+        "sourceUrl": "https://youtu.be/gmhHSqcwlsA",
+        "updatedAt": "2026年11月29日",
+        "personal": "日本株の未来_個人版_インフォグラフィック.png",
+        "studio": "日本株の未来_スタジオ版_インフォグラフィック.png",
+        "video": "日本株の未来_個人版_動画.mp4",
+        "poster": "日本株の未来_個人版_ポスター.png",
+        "videoLabel": "日本株の未来・個人版 129秒",
+        "videoDuration": "129秒",
+        "studioVideo": "日本株の未来_スタジオ版_動画.mp4",
+        "studioPoster": "日本株の未来_スタジオ版_ポスター.png",
+        "studioVideoLabel": "日本株の未来・スタジオ版 139秒",
+        "studioVideoDuration": "139秒",
+    },
+    {
         "id": "dividend-orchard",
         "file": "配当を育てる_投稿セット.md",
         "title": "配当太郎『新NISAで始める！年間240万円の配当金が入ってくる究極の株式投資』",
