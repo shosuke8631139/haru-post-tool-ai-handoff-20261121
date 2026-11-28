@@ -10,6 +10,23 @@ OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
     {
+        "id": "itayomi-dojo-spoof",
+        "file": "板読み道場_見せ板編_投稿セット.md",
+        "title": "板読み道場・見せ板編：3万株の買い注文が消えた話",
+        "sourceTitle": "練習ツール：板読み道場（AIで自作）",
+        "sourceUrl": "https://itayomi-dojo.netlify.app/",
+        "sourceLabel": "板読み道場を開く",
+        "updatedAt": "2026年11月29日",
+        "images": [
+            ("ここだけ3万株", "板読み道場_見せ板編_画像_ここだけ3万株.png"),
+            ("消えた！", "板読み道場_見せ板編_画像_消えた.png"),
+        ],
+        "video": "板読み道場_見せ板編_ショート動画.mp4",
+        "poster": "板読み道場_見せ板編_ポスター.png",
+        "videoLabel": "板読み道場・見せ板編ショート 65秒",
+        "videoDuration": "65秒",
+    },
+    {
         "id": "candlestick-learning",
         "file": "ローソク足探検隊_投稿セット.md",
         "title": "ローソク足探検隊：AIと「動く株教材」を一から作った話",
