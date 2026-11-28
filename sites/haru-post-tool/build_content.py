@@ -10,6 +10,19 @@ OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
     {
+        "id": "candlestick-learning",
+        "file": "ローソク足探検隊_投稿セット.md",
+        "title": "ローソク足探検隊：AIと「動く株教材」を一から作った話",
+        "sourceTitle": "自作ツール紹介：ローソク足探検隊（縦型ショート動画）",
+        "sourceUrl": "https://shosuke8631139.github.io/candlestick-learning/shorts.html",
+        "sourceLabel": "紹介ショート動画を見る",
+        "updatedAt": "2026年11月29日",
+        "images": [
+            ("動くローソク足シミュレータ", "ローソク足探検隊_画像_シミュレータ.png"),
+            ("トレード実践道場", "ローソク足探検隊_画像_道場.png"),
+        ],
+    },
+    {
         "id": "itayomi-dojo",
         "file": "板読み道場_投稿セット.md",
         "title": "板読み道場：株の「板」をAIで練習ツールにした話",
