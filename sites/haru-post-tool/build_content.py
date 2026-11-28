@@ -10,6 +10,24 @@ OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
     {
+        "id": "small-business",
+        "file": "小さく始める起業_投稿セット.md",
+        "title": "繁田薫『5万円を7.2億円にしたズルい起業術』",
+        "sourceTitle": "参考動画：繁田薫『5万円を7.2億円にしたズルい起業術』本要約",
+        "sourceUrl": "https://youtu.be/fhf3_PIWWaA",
+        "updatedAt": "2026年11月29日",
+        "personal": "小さく始める起業_個人版_インフォグラフィック.png",
+        "studio": "小さく始める起業_スタジオ版_インフォグラフィック.png",
+        "video": "小さく始める起業_個人版_動画.mp4",
+        "poster": "小さく始める起業_個人版_ポスター.png",
+        "videoLabel": "小さく始める起業・個人版 122秒",
+        "videoDuration": "122秒",
+        "studioVideo": "小さく始める起業_スタジオ版_動画.mp4",
+        "studioPoster": "小さく始める起業_スタジオ版_ポスター.png",
+        "studioVideoLabel": "小さく始める起業・スタジオ版 130秒",
+        "studioVideoDuration": "130秒",
+    },
+    {
         "id": "candlestick-learning",
         "file": "ローソク足探検隊_投稿セット.md",
         "title": "ローソク足探検隊：AIと「動く株教材」を一から作った話",
