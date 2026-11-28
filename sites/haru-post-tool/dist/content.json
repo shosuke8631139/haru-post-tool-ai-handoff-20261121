@@ -22,8 +22,20 @@
           "src": "assets/candlestick-learning/image2.png"
         }
       ],
-      "video": null,
-      "videos": []
+      "video": {
+        "label": "ローソク足探検隊・紹介ショート 113秒",
+        "src": "assets/candlestick-learning/short-personal.mp4",
+        "poster": "assets/candlestick-learning/short-personal-poster.png",
+        "duration": "113秒"
+      },
+      "videos": [
+        {
+          "label": "ローソク足探検隊・紹介ショート 113秒",
+          "src": "assets/candlestick-learning/short-personal.mp4",
+          "poster": "assets/candlestick-learning/short-personal-poster.png",
+          "duration": "113秒"
+        }
+      ]
     },
     {
       "id": "itayomi-dojo",
