@@ -10,6 +10,23 @@ OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
     {
+        "id": "candlestick-learning",
+        "file": "ローソク足探検隊_投稿セット.md",
+        "title": "ローソク足探検隊：AIと「動く株教材」を一から作った話",
+        "sourceTitle": "自作ツール紹介：ローソク足探検隊（縦型ショート動画）",
+        "sourceUrl": "https://shosuke8631139.github.io/candlestick-learning/shorts.html",
+        "sourceLabel": "紹介ショート動画を見る",
+        "updatedAt": "2026年11月29日",
+        "images": [
+            ("動くローソク足シミュレータ", "ローソク足探検隊_画像_シミュレータ.png"),
+            ("トレード実践道場", "ローソク足探検隊_画像_道場.png"),
+        ],
+        "video": "ローソク足探検隊_ショート動画.mp4",
+        "poster": "ローソク足探検隊_ポスター.png",
+        "videoLabel": "ローソク足探検隊・紹介ショート 87秒",
+        "videoDuration": "87秒",
+    },
+    {
         "id": "small-business",
         "file": "小さく始める起業_投稿セット.md",
         "title": "繁田薫『5万円を7.2億円にしたズルい起業術』",
@@ -26,23 +43,6 @@ POSTS = [
         "studioPoster": "小さく始める起業_スタジオ版_ポスター.png",
         "studioVideoLabel": "小さく始める起業・スタジオ版 130秒",
         "studioVideoDuration": "130秒",
-    },
-    {
-        "id": "candlestick-learning",
-        "file": "ローソク足探検隊_投稿セット.md",
-        "title": "ローソク足探検隊：AIと「動く株教材」を一から作った話",
-        "sourceTitle": "自作ツール紹介：ローソク足探検隊（縦型ショート動画）",
-        "sourceUrl": "https://shosuke8631139.github.io/candlestick-learning/shorts.html",
-        "sourceLabel": "紹介ショート動画を見る",
-        "updatedAt": "2026年11月29日",
-        "images": [
-            ("動くローソク足シミュレータ", "ローソク足探検隊_画像_シミュレータ.png"),
-            ("トレード実践道場", "ローソク足探検隊_画像_道場.png"),
-        ],
-        "video": "ローソク足探検隊_ショート動画.mp4",
-        "poster": "ローソク足探検隊_ポスター.png",
-        "videoLabel": "ローソク足探検隊・紹介ショート 113秒",
-        "videoDuration": "113秒",
     },
     {
         "id": "itayomi-dojo",
