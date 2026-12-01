@@ -10,6 +10,24 @@ OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
     {
+        "id": "mind-and-genetics",
+        "file": "こころと遺伝_投稿セット.md",
+        "title": "ロバート・プロミン『こころは遺伝する　DNAはいかに〈わたし〉を形づくるか』",
+        "sourceTitle": "参考動画：ロバート・プロミン『こころは遺伝する』本要約",
+        "sourceUrl": "https://youtu.be/ROaNkdEiQNg",
+        "updatedAt": "2026年12月1日",
+        "personal": "こころと遺伝_個人版_インフォグラフィック.png",
+        "studio": "こころと遺伝_スタジオ版_インフォグラフィック.png",
+        "video": "こころと遺伝_個人版_動画.mp4",
+        "poster": "こころと遺伝_個人版_ポスター.png",
+        "videoLabel": "こころと遺伝・個人版 129秒",
+        "videoDuration": "129秒",
+        "studioVideo": "こころと遺伝_スタジオ版_動画.mp4",
+        "studioPoster": "こころと遺伝_スタジオ版_ポスター.png",
+        "studioVideoLabel": "こころと遺伝・スタジオ版 139秒",
+        "studioVideoDuration": "139秒",
+    },
+    {
         "id": "itayomi-dojo-spoof",
         "file": "板読み道場_見せ板編_投稿セット.md",
         "title": "板読み道場・見せ板編：3万株の買い注文が消えた話",
