@@ -10,6 +10,24 @@ OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
     {
+        "id": "easy-budget",
+        "file": "お金の管理をラクに_投稿セット.md",
+        "title": "岩切健一郎『発達障害かもだけど、お金のことちゃんとしたい人の本』",
+        "sourceTitle": "参考動画：岩切健一郎『発達障害かもだけど、お金のことちゃんとしたい人の本』本要約",
+        "sourceUrl": "https://youtu.be/UEtBhE4pDUI",
+        "updatedAt": "2026年12月2日",
+        "personal": "お金の管理をラクに_個人版_インフォグラフィック.png",
+        "studio": "お金の管理をラクに_スタジオ版_インフォグラフィック.png",
+        "video": "お金の管理をラクに_個人版_動画.mp4",
+        "poster": "お金の管理をラクに_個人版_ポスター.png",
+        "videoLabel": "お金の管理をラクに・個人版 120秒",
+        "videoDuration": "120秒",
+        "studioVideo": "お金の管理をラクに_スタジオ版_動画.mp4",
+        "studioPoster": "お金の管理をラクに_スタジオ版_ポスター.png",
+        "studioVideoLabel": "お金の管理をラクに・スタジオ版 131秒",
+        "studioVideoDuration": "131秒",
+    },
+    {
         "id": "mind-and-genetics",
         "file": "こころと遺伝_投稿セット.md",
         "title": "ロバート・プロミン『こころは遺伝する　DNAはいかに〈わたし〉を形づくるか』",
