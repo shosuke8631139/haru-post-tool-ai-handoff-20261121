@@ -10,6 +10,24 @@ OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
     {
+        "id": "work-strategy",
+        "file": "仕事の考え方_投稿セット.md",
+        "title": "佐野 Mykey 義仁『ずる賢い人のための億万長者入門 成功者の9割は性格が悪い』",
+        "sourceTitle": "参考動画：佐野 Mykey 義仁『ずる賢い人のための億万長者入門』本要約",
+        "sourceUrl": "https://youtu.be/SviVh8F6_DU",
+        "updatedAt": "2026年12月3日",
+        "personal": "仕事の考え方_個人版_インフォグラフィック.png",
+        "studio": "仕事の考え方_スタジオ版_インフォグラフィック.png",
+        "video": "仕事の考え方_個人版_動画.mp4",
+        "poster": "仕事の考え方_個人版_ポスター.png",
+        "videoLabel": "仕事の考え方・個人版 133秒",
+        "videoDuration": "133秒",
+        "studioVideo": "仕事の考え方_スタジオ版_動画.mp4",
+        "studioPoster": "仕事の考え方_スタジオ版_ポスター.png",
+        "studioVideoLabel": "仕事の考え方・スタジオ版 143秒",
+        "studioVideoDuration": "143秒",
+    },
+    {
         "id": "easy-budget",
         "file": "お金の管理をラクに_投稿セット.md",
         "title": "岩切健一郎『発達障害かもだけど、お金のことちゃんとしたい人の本』",
