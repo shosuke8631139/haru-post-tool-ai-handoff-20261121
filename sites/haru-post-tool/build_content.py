@@ -10,6 +10,24 @@ OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
     {
+        "id": "reset-new-self",
+        "file": "RESET_投稿セット.md",
+        "title": "井上裕之『RESET［リセット］ 新しい自分を「再起動」する方法』",
+        "sourceTitle": "参考動画：井上裕之『RESET』本要約",
+        "sourceUrl": "https://youtu.be/K_Z-jhayaEI",
+        "updatedAt": "2026年12月3日",
+        "personal": "RESET_個人版_インフォグラフィック.png",
+        "studio": "RESET_スタジオ版_インフォグラフィック.png",
+        "video": "RESET_個人版_動画.mp4",
+        "poster": "RESET_個人版_ポスター.png",
+        "videoLabel": "RESET・個人版 131秒",
+        "videoDuration": "131秒",
+        "studioVideo": "RESET_スタジオ版_動画.mp4",
+        "studioPoster": "RESET_スタジオ版_ポスター.png",
+        "studioVideoLabel": "RESET・スタジオ版 141秒",
+        "studioVideoDuration": "141秒",
+    },
+    {
         "id": "what-rich-dont-buy",
         "file": "お金の選び方_投稿セット.md",
         "title": "お金の使い方を見直す６つの視点",
