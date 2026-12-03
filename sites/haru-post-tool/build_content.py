@@ -10,6 +10,24 @@ OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
     {
+        "id": "life-index-investment",
+        "file": "暮らしとインデックス投資_投稿セット.md",
+        "title": "暮らしとお金を考える５つの視点とインデックス投資",
+        "sourceTitle": "参考動画：人生がイージーモードになる行動TOP5・本要約チャンネル",
+        "sourceUrl": "https://youtu.be/ijzsVlLEg7o",
+        "updatedAt": "2026年12月3日",
+        "personal": "暮らしとインデックス投資_個人版_インフォグラフィック_v2.png",
+        "studio": "暮らしとインデックス投資_スタジオ版_インフォグラフィック_v2.png",
+        "video": "暮らしとインデックス投資_個人版_動画.mp4",
+        "poster": "暮らしとインデックス投資_個人版_ポスター.png",
+        "videoLabel": "暮らしとお金・個人版 127秒",
+        "videoDuration": "127秒",
+        "studioVideo": "暮らしとインデックス投資_スタジオ版_動画.mp4",
+        "studioPoster": "暮らしとインデックス投資_スタジオ版_ポスター.png",
+        "studioVideoLabel": "暮らしとお金・スタジオ版 137秒",
+        "studioVideoDuration": "137秒",
+    },
+    {
         "id": "reset-new-self",
         "file": "RESET_投稿セット.md",
         "title": "井上裕之『RESET［リセット］ 新しい自分を「再起動」する方法』",
