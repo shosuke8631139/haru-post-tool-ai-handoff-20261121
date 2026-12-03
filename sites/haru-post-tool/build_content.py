@@ -10,6 +10,24 @@ OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
     {
+        "id": "chart-coach",
+        "file": "チャート読み解きコーチ_投稿セット.md",
+        "title": "チャート読み解きコーチ：コード知識ゼロで「貼るだけ解説アプリ」を0円自作した話",
+        "sourceTitle": "練習ツール：チャート読み解きコーチ（AIで自作・APIなし完全無料）",
+        "sourceUrl": "assets/chart-coach/tool.html",
+        "sourceLabel": "チャート読み解きコーチを開く",
+        "updatedAt": "2026年12月3日",
+        "toolHtml": "チャート読み解きコーチ_ツール.html",
+        "images": [
+            ("セオリーと「ダマシ」両面比較", "チャート読み解きコーチ_画像_ダマシ両面比較.png"),
+            ("売買指示ナシの筋トレルール", "チャート読み解きコーチ_画像_禁止ルール.png"),
+        ],
+        "video": "チャート読み解きコーチ_ショート動画.mp4",
+        "poster": "チャート読み解きコーチ_ポスター.png",
+        "videoLabel": "チャート読み解きコーチ・紹介リール 126秒",
+        "videoDuration": "126秒",
+    },
+    {
         "id": "life-index-investment",
         "file": "暮らしとインデックス投資_投稿セット.md",
         "title": "暮らしとお金を考える５つの視点とインデックス投資",
@@ -605,6 +623,8 @@ def build_post(config: dict) -> dict:
 
     post_asset_dir = ASSET_DIR / config["id"]
     post_asset_dir.mkdir(parents=True, exist_ok=True)
+    if config.get("toolHtml"):
+        shutil.copy2(ROOT / "outputs" / config["toolHtml"], post_asset_dir / "tool.html")
     if config.get("images"):
         images = []
         for i, (label, name) in enumerate(config["images"], 1):

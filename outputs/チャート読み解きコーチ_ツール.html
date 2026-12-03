@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>チャート読み解きコーチ｜日本株デイトレ練習ツール (v0.1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #f6f4ef;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eeebe3;
+      --bg-ink-soft: #f0f4f5;
+      --ink-primary: #171a1f;
+      --ink-secondary: #4a515c;
+      --ink-muted: #767e8a;
+      --border-hair: #ded9ce;
+      --border-strong: #c5beb0;
+
+      --accent-ai: #1e5f74;       /* 青藍: 確認・分析・落ち着き */
+      --accent-ai-soft: #e7f2f5;
+      --accent-shu: #c23b2b;      /* 朱: はっきり・重要パターン */
+      --accent-shu-soft: #faeae8;
+      --accent-amber: #a86b15;    /* 琥珀: ダマシ・失敗注意 */
+      --accent-amber-soft: #fbf3e4;
+      --accent-moss: #2f6b4f;     /* 苔緑: 起きやすい展開・成功 */
+      --accent-moss-soft: #e9f4ee;
+      --accent-slate: #5c6672;    /* 鈍色: 読み取れない・なりかけ */
+      --accent-slate-soft: #edf0f3;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-card: 0 2px 10px rgba(23, 26, 31, 0.05), 0 1px 2px rgba(23, 26, 31, 0.04);
+      --shadow-lift: 0 8px 24px rgba(23, 26, 31, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(rgba(30, 95, 116, 0.045) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(246, 244, 239, 0) 240px);
+      background-size: 24px 24px, 100% 100%;
+      color: var(--ink-primary);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', 'Consolas', monospace;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 244, 239, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-hair);
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--ink-primary);
+      color: #f6f4ef;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-card);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .rule-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hair);
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .rule-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-ai);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent-ai);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(30, 95, 116, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: #174c5d;
+    }
+
+    .btn-ink {
+      background: var(--ink-primary);
+      color: #ffffff;
+    }
+
+    .btn-ink:hover {
+      background: #2b303a;
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+      border-color: var(--ink-secondary);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Main Layout */
+    .workspace {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: minmax(360px, 460px) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 1040px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        padding: 16px;
+      }
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .step-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .step-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      padding: 18px;
+      transition: border-color 0.2s ease;
+    }
+
+    .step-card.is-active {
+      border-color: var(--accent-ai);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .step-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--ink-primary);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .step-card.is-done .step-num {
+      background: var(--accent-moss);
+    }
+
+    .step-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .step-hint {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      position: relative;
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-paper);
+      padding: 26px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .dropzone:hover,
+    .dropzone.is-dragover {
+      border-color: var(--accent-ai);
+      background: var(--accent-ai-soft);
+    }
+
+    .dropzone-icon {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 10px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hair);
+      display: grid;
+      place-items: center;
+      color: var(--accent-ai);
+    }
+
+    .dropzone-main {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+
+    .dropzone-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      color: var(--ink-primary);
+      margin: 0 2px;
+    }
+
+    .preview-wrap {
+      display: none;
+      margin-top: 12px;
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #111418;
+    }
+
+    .preview-wrap.has-image {
+      display: block;
+    }
+
+    .preview-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      background: #1c2128;
+      color: #d8dee6;
+      font-size: 0.76rem;
+    }
+
+    .preview-toolbar-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .preview-toolbar button {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 0.74rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .preview-toolbar button:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .preview-img {
+      display: block;
+      width: 100%;
+      max-height: 260px;
+      object-fit: contain;
+      cursor: zoom-in;
+      background: #111418;
+    }
+
+    /* Weakness config */
+    .weakness-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hair);
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+    }
+
+    .field-label span {
+      font-weight: 400;
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+    }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.86rem;
+      color: var(--ink-primary);
+      background: var(--bg-paper);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      line-height: 1.55;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    textarea:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent-ai);
+      background: var(--bg-surface);
+      box-shadow: 0 0 0 3px rgba(30, 95, 116, 0.12);
+    }
+
+    /* AI Quick Links */
+    .ai-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .ai-link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hair);
+      background: var(--bg-paper);
+      color: var(--ink-secondary);
+      font-size: 0.76rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .ai-link-chip:hover {
+      border-color: var(--accent-ai);
+      color: var(--accent-ai);
+      background: var(--accent-ai-soft);
+    }
+
+    details.prompt-preview {
+      margin-top: 10px;
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-sm);
+      background: var(--bg-paper);
+    }
+
+    details.prompt-preview summary {
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      font-weight: 500;
+      user-select: none;
+    }
+
+    .prompt-code {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border-hair);
+      font-size: 0.74rem;
+      color: var(--ink-secondary);
+      white-space: pre-wrap;
+      max-height: 220px;
+      overflow-y: auto;
+      background: #fbfaf7;
+    }
+
+    /* Right Pane: Report */
+    .report-shell {
+      min-height: 640px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Empty State */
+    .empty-state {
+      padding: 48px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      justify-content: center;
+      min-height: 600px;
+    }
+
+    .empty-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-ai-soft);
+      color: var(--accent-ai);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .empty-title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    .empty-desc {
+      max-width: 520px;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      margin-bottom: 28px;
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      width: 100%;
+      max-width: 680px;
+      margin-bottom: 28px;
+      text-align: left;
+    }
+
+    @media (max-width: 680px) {
+      .flow-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .flow-item {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .flow-item-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent-ai);
+      margin-bottom: 4px;
+    }
+
+    .flow-item-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .flow-item-body {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* Report Content */
+    .report-content {
+      display: none;
+      padding: 24px 28px 28px;
+    }
+
+    .report-content.is-visible {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal {
+      animation: fadeUp 0.32s ease both;
+    }
+
+    .sample-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-amber-soft);
+      border: 1px solid #e6cb99;
+      color: #7c4d0c;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .sample-banner.is-visible {
+      display: flex;
+    }
+
+    /* Meta strip */
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 16px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-md);
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 640px) {
+      .meta-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .meta-cell-label {
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+      margin-bottom: 3px;
+    }
+
+    .meta-cell-value {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .meta-cell-value.is-unreadable {
+      color: var(--accent-slate);
+      font-weight: 500;
+      background: var(--accent-slate-soft);
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 4px;
+      font-size: 0.84rem;
+    }
+
+    .summary-box {
+      padding: 14px 16px;
+      border-left: 4px solid var(--accent-ai);
+      background: var(--accent-ai-soft);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 24px;
+      font-size: 0.92rem;
+      color: var(--ink-primary);
+    }
+
+    .section-block {
+      margin-bottom: 26px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-hair);
+    }
+
+    .section-heading h2 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      background: var(--bg-subtle);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Pattern Cards */
+    .pattern-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .pattern-card {
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: box-shadow 0.15s ease, transform 0.15s ease;
+    }
+
+    .pattern-card:hover {
+      box-shadow: var(--shadow-lift);
+      transform: translateY(-1px);
+    }
+
+    .pattern-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pattern-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    .conf-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .conf-high {
+      background: var(--accent-shu-soft);
+      color: var(--accent-shu);
+      border: 1px solid rgba(194, 59, 43, 0.25);
+    }
+
+    .conf-mid {
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
+      border: 1px solid rgba(168, 107, 21, 0.25);
+    }
+
+    .conf-low {
+      background: var(--accent-slate-soft);
+      color: var(--accent-slate);
+      border: 1px solid rgba(92, 102, 114, 0.25);
+    }
+
+    .pattern-loc {
+      font-size: 0.8rem;
+      color: var(--accent-ai);
+      background: var(--bg-ink-soft);
+      padding: 5px 9px;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+    }
+
+    .pattern-desc {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .pattern-term {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      padding-top: 6px;
+      border-top: 1px dashed var(--border-hair);
+    }
+
+    /* Key Price Levels */
+    .levels-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .level-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hair);
+    }
+
+    .level-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .level-type {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--accent-ai);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hair);
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .level-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .level-reason {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Scenario 2-column */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .scenario-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .scenario-card {
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border: 1px solid;
+    }
+
+    .scenario-main {
+      background: var(--accent-moss-soft);
+      border-color: rgba(47, 107, 79, 0.26);
+    }
+
+    .scenario-alt {
+      background: var(--accent-amber-soft);
+      border-color: rgba(168, 107, 21, 0.28);
+    }
+
+    .scenario-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .scenario-main .scenario-title {
+      color: var(--accent-moss);
+    }
+
+    .scenario-alt .scenario-title {
+      color: var(--accent-amber);
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.85rem;
+      color: var(--ink-primary);
+      line-height: 1.6;
+    }
+
+    .bullet-list li::before {
+      content: '▪';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: currentColor;
+      opacity: 0.55;
+    }
+
+    /* Checkpoints & Mistakes */
+    .checkpoint-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .checkpoint-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hair);
+      font-size: 0.87rem;
+    }
+
+    .checkpoint-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent-ai);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .mistake-box {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: #fdf8f7;
+      border: 1px solid rgba(194, 59, 43, 0.25);
+    }
+
+    .mistake-box .bullet-list li::before {
+      content: '!';
+      font-weight: 700;
+      color: var(--accent-shu);
+      opacity: 1;
+    }
+
+    /* Glossary */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .glossary-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hair);
+    }
+
+    .glossary-term {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 2px;
+    }
+
+    .glossary-def {
+      font-size: 0.79rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    /* Fallback plain text */
+    .raw-fallback {
+      padding: 18px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-md);
+      white-space: pre-wrap;
+      font-size: 0.9rem;
+      line-height: 1.75;
+    }
+
+    /* Disclaimer */
+    .disclaimer {
+      margin-top: 24px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+      font-size: 0.76rem;
+      line-height: 1.55;
+      border: 1px solid var(--border-hair);
+    }
+
+    /* Inline Chart in Report (mobile/reference) */
+    .report-chart-ref {
+      display: none;
+      margin-bottom: 18px;
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #111418;
+    }
+
+    .report-chart-ref.has-image {
+      display: block;
+    }
+
+    .report-chart-ref img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: contain;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    /* Error notice */
+    .parse-notice {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      background: var(--accent-amber-soft);
+      color: #7c4d0c;
+      border: 1px solid #e6cb99;
+    }
+
+    .parse-notice.is-visible {
+      display: block;
+    }
+
+    /* Modal for zoom */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 18, 22, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-backdrop img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 90;
+      background: var(--ink-primary);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .action-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 17V9" /><rect x="3.5" y="10.5" width="3" height="4.5" fill="currentColor" />
+            <path d="M12 19V5" /><rect x="10.5" y="8" width="3" height="7" />
+            <path d="M19 15V4" /><rect x="17.5" y="6.5" width="3" height="5.5" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">チャート読み解きコーチ</div>
+          <div class="brand-sub">日本株デイトレ練習用（APIなし・完全無料版 v0.1）</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="rule-pill"><span class="rule-dot"></span>売買指示なし・推測なし</span>
+        <button type="button" class="btn btn-outline btn-sm" id="btnLoadSample">サンプル解説で試す</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnResetAll">クリア</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- 左ペイン: 3ステップ操作 -->
+    <section class="step-stack" aria-label="チャート分析の手順">
+      <!-- STEP 1 -->
+      <div class="step-card is-active" id="stepCard1">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <span class="step-num">1</span>
+            <h2 class="step-title">チャート画像を貼る</h2>
+          </div>
+          <span class="mono" style="font-size:0.74rem; color:var(--ink-muted);">Ctrl+V対応</span>
+        </div>
+        <p class="step-hint">マーケットスピードIIのスクショを撮ったら、この画面で <span class="kbd">Ctrl</span>+<span class="kbd">V</span> でそのまま貼れます。</p>
+
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="チャート画像を貼り付けるかファイルを選択">
+          <input type="file" id="fileInput" accept="image/*" hidden />
+          <div class="dropzone-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <path d="m21 15-5-5L5 21" />
+            </svg>
+          </div>
+          <div class="dropzone-main">ここにスクショを貼り付け / ドロップ</div>
+          <div class="dropzone-sub">またはクリックして画像ファイルを選択</div>
+        </div>
+
+        <div class="preview-wrap" id="previewWrap">
+          <div class="preview-toolbar">
+            <span id="imageMeta">貼り付け済み</span>
+            <div class="preview-toolbar-actions">
+              <button type="button" id="btnZoomImg">拡大</button>
+              <button type="button" id="btnClearImg">外す</button>
+            </div>
+          </div>
+          <img id="previewImg" class="preview-img" alt="貼り付けたチャート画像" />
+        </div>
+
+        <div class="weakness-box">
+          <label class="field-label" for="weaknessInput">
+            自分の失敗・苦手なクセ（解説に反映）
+            <span>自動保存</span>
+          </label>
+          <textarea id="weaknessInput" rows="2" placeholder="例：抜けたところで飛びついて戻される、長い上ヒゲを見て焦る、損切りを迷う"></textarea>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step-card" id="stepCard2">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <span class="step-num">2</span>
+            <h2 class="step-title">分析用プロンプトをコピー</h2>
+          </div>
+        </div>
+        <p class="step-hint">下のボタンで専用プロンプトをコピーし、普段のAIチャットに<strong>チャート画像と一緒</strong>に貼って送信します。</p>
+
+        <button type="button" class="btn btn-primary btn-block" id="btnCopyPrompt">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          分析用プロンプトをコピーする
+        </button>
+
+        <div class="ai-links" aria-label="よく使うAIチャットを開く">
+          <a class="ai-link-chip" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini を開く ↗</a>
+          <a class="ai-link-chip" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT を開く ↗</a>
+          <a class="ai-link-chip" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Claude を開く ↗</a>
+        </div>
+
+        <details class="prompt-preview">
+          <summary>コピーされるプロンプトの中身を見る</summary>
+          <pre class="prompt-code" id="promptPreviewCode"></pre>
+        </details>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step-card" id="stepCard3">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <span class="step-num">3</span>
+            <h2 class="step-title">AIの返答をここに貼る</h2>
+          </div>
+        </div>
+        <p class="step-hint">AIから返ってきた文章（JSON）を丸ごとコピーして貼ると、右側に自動で解説カードが表示されます。</p>
+
+        <textarea id="aiResponseInput" rows="5" placeholder="AIの返答をここに Ctrl+V で貼り付けてください（貼るだけで自動表示されます）"></textarea>
+
+        <div class="parse-notice" id="parseNotice"></div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-ink btn-sm" id="btnRenderResponse">解説を表示する</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnClearResponse">入力欄を消す</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右ペイン: 構造化解説ビュー -->
+    <section class="panel report-shell" aria-label="チャート解説結果">
+      <!-- 初期状態 -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-badge">完全無料・設定不要・APIキーなし</div>
+        <h1 class="empty-title">チャートの形を、落ち着いて読み解く</h1>
+        <p class="empty-desc">
+          マーケットスピードIIの1分足・5分足スクショをもとに、見えている形・意識されやすい価格・ダマシ時の動き・確認ポイントを整理して表示します。
+        </p>
+
+        <div class="flow-grid">
+          <div class="flow-item">
+            <div class="flow-item-num">STEP 01</div>
+            <div class="flow-item-title">スクショを貼る</div>
+            <div class="flow-item-body">左の枠で Ctrl+V するだけ。自分の苦手なクセも自動でプロンプトに入ります。</div>
+          </div>
+          <div class="flow-item">
+            <div class="flow-item-num">STEP 02</div>
+            <div class="flow-item-title">AIチャットに送る</div>
+            <div class="flow-item-body">専用プロンプトを1クリックコピー。GeminiやChatGPTに画像と一緒に貼ります。</div>
+          </div>
+          <div class="flow-item">
+            <div class="flow-item-num">STEP 03</div>
+            <div class="flow-item-title">返答を貼って確認</div>
+            <div class="flow-item-body">返答を貼ると、確度バッジ・起きやすい展開とダマシ対比・用語解説に自動整形されます。</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="btnEmptySample">
+          まずはサンプル解説で画面を見てみる
+        </button>
+      </div>
+
+      <!-- 解説表示エリア -->
+      <div class="report-content" id="reportContent">
+        <div class="sample-banner" id="sampleBanner">
+          <span>※ これは画面の見え方を確認するための架空サンプルです。実際のチャートは左のステップ1〜3で試せます。</span>
+          <button type="button" class="btn btn-outline btn-sm" id="btnCloseSample">サンプルを閉じる</button>
+        </div>
+
+        <div class="report-chart-ref" id="reportChartRef">
+          <img id="reportChartImg" alt="分析対象のチャート画像" />
+        </div>
+
+        <div id="reportDynamicBody"></div>
+
+        <div class="disclaimer">
+          <strong>学習ツールのルール：</strong>本解説はチャートの形を読み解く練習を目的としており、「買い」「売り」「目標株価」などの投資判断や売買指示は行いません。チャートの形は想定通りに動かず戻されることも多いため、必ずご自身のルール（逆指値による損失管理など）とあわせて確認してください。
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 画像拡大モーダル -->
+  <div class="modal-backdrop" id="zoomModal" role="dialog" aria-label="チャート画像の拡大表示">
+    <img id="zoomModalImg" alt="拡大表示されたチャート画像" />
+  </div>
+
+  <!-- 通知トースト -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const STORAGE_WEAKNESS_KEY = 'dt_coach_weakness_v1';
+
+      // DOM elements
+      const dropzone = document.getElementById('dropzone');
+      const fileInput = document.getElementById('fileInput');
+      const previewWrap = document.getElementById('previewWrap');
+      const previewImg = document.getElementById('previewImg');
+      const imageMeta = document.getElementById('imageMeta');
+      const btnZoomImg = document.getElementById('btnZoomImg');
+      const btnClearImg = document.getElementById('btnClearImg');
+      const weaknessInput = document.getElementById('weaknessInput');
+
+      const btnCopyPrompt = document.getElementById('btnCopyPrompt');
+      const promptPreviewCode = document.getElementById('promptPreviewCode');
+
+      const aiResponseInput = document.getElementById('aiResponseInput');
+      const btnRenderResponse = document.getElementById('btnRenderResponse');
+      const btnClearResponse = document.getElementById('btnClearResponse');
+      const parseNotice = document.getElementById('parseNotice');
+
+      const emptyState = document.getElementById('emptyState');
+      const reportContent = document.getElementById('reportContent');
+      const reportDynamicBody = document.getElementById('reportDynamicBody');
+      const reportChartRef = document.getElementById('reportChartRef');
+      const reportChartImg = document.getElementById('reportChartImg');
+      const sampleBanner = document.getElementById('sampleBanner');
+
+      const btnLoadSample = document.getElementById('btnLoadSample');
+      const btnEmptySample = document.getElementById('btnEmptySample');
+      const btnCloseSample = document.getElementById('btnCloseSample');
+      const btnResetAll = document.getElementById('btnResetAll');
+
+      const stepCard1 = document.getElementById('stepCard1');
+      const stepCard2 = document.getElementById('stepCard2');
+      const stepCard3 = document.getElementById('stepCard3');
+
+      const zoomModal = document.getElementById('zoomModal');
+      const zoomModalImg = document.getElementById('zoomModalImg');
+      const toastEl = document.getElementById('toast');
+
+      let currentImageDataUrl = null;
+      let toastTimer = null;
+
+      // Load saved weakness
+      const savedWeakness = localStorage.getItem(STORAGE_WEAKNESS_KEY);
+      weaknessInput.value = savedWeakness !== null
+        ? savedWeakness
+        : '抜けたところで飛びついて戻される、損切りが遅れる';
+
+      // Build structured prompt
+      function buildPrompt() {
+        const weaknessText = weaknessInput.value.trim() || '（特に未記入。一般的なデイトレ初心者の失敗傾向で解説してください）';
+        return `あなたは日本株のテクニカル分析（チャート分析）に精通した教育担当の専門家です。
+添付したチャート画像（主に楽天証券マーケットスピードIIの1分足・5分足）を読み取り、デイトレード初心者がチャートを読む力をつけるための解説を作成してください。
+
+【ユーザーの学習前提】
+- 日本株のデイトレード初心者（主に9:00〜10:30を観察）
+- 「下げ止まり」「戻り」の形を学ぶ練習中
+- 過去の傾向メモ：寄り付き15分（9:00〜9:15）の高値・安値を抜けてもそのまま伸びるのは2〜4割ほどで戻されやすい。当日の高値か安値は10:30までにつくことが多い
+- ユーザー自身の失敗・苦手なところ：${weaknessText}
+
+【絶対に守るルール】
+1. 「買い」「売り」「空売り」「エントリー推奨」「目標株価」「ここで利確／損切りすべき」といった売買指示や目標価格は絶対に書かないこと。形の説明と確認ポイントのみにとどめること。
+2. 画像から読み取れない銘柄名・コード・足の種類・期間・価格・時刻などの数字は、絶対に推測で埋めず、必ず「読み取れない」と書くこと。
+3. チャートの形は外れること（ダマシ）も多いため、断定せず「〜しやすい傾向」「〜と見られやすい」などの表現を使うこと。
+4. 日本語でわかりやすく書き、専門用語には初心者向けの短い説明を付けること。
+5. 以下のパターン一覧から、画像に実際に見えているものだけを挙げ、見えていないものは無理に挙げないこと：
+   三角持ち合い（上昇・下降・対称）、ボックス（レンジ）、ダブルトップ／ダブルボトム、三尊／逆三尊、フラッグ、ペナント、ウェッジ、カップウィズハンドル、上昇／下降トレンドライン、窓（ギャップ）と窓埋め、大陽線・大陰線、長い上ヒゲ・下ヒゲ、包み足（抱き線）、はらみ足、十字線、出来高の急増
+
+【出力形式】
+必ず以下のJSON形式のみ（Markdownの \`\`\`json ... \`\`\` コードブロック1つ）で出力してください。余計な前置きや後書きは入れないでください。
+
+\`\`\`json
+{
+  "chart_info": {
+    "stock_name": "銘柄名とコード（例：三菱UFJ（8306）。読めなければ「読み取れない」）",
+    "timeframe": "足の種類（例：5分足。読めなければ「読み取れない」）",
+    "period": "表示されている日時・期間（例：9:00〜10:30頃。読めなければ「読み取れない」）",
+    "overall_summary": "チャート全体の流れを2〜3文でやさしく要約（断定しない）"
+  },
+  "patterns": [
+    {
+      "name": "見えている形の名前",
+      "location": "だいたいの時刻や価格帯（読めない数値は「読み取れない」と明記）",
+      "confidence": "はっきり / たぶん / 形になりかけ のいずれか1つ",
+      "explanation": "なぜその形に見えるかの短い説明",
+      "term_note": "この形や用語についての初心者向けの一言説明"
+    }
+  ],
+  "key_levels": [
+    {
+      "type": "直近高値 / 直近安値 / 節目 / 移動平均線 / 窓 のいずれか",
+      "price": "価格や価格帯（読めなければ「読み取れない」）",
+      "reason": "なぜ意識されやすいかの短い説明"
+    }
+  ],
+  "scenarios": {
+    "likely_tendency": [
+      "この形のあとに一般的に起きやすい傾向（断定せず書く）"
+    ],
+    "if_failed": [
+      "その通りに起きなかった場合（ダマシ・否定された場合）にどうなりやすいか"
+    ]
+  },
+  "daytrade_checkpoints": [
+    "デイトレード（特に9:00〜10:30）で見るならどこを確認するとよいか（例：この価格帯を超えて止まれるか、出来高を伴うか）"
+  ],
+  "beginner_pitfalls": [
+    "初心者がやりがちな失敗や、ユーザーの苦手なクセとのつながり"
+  ],
+  "glossary": [
+    {
+      "term": "解説に出てきた専門用語",
+      "meaning": "初心者向けの短い説明"
+    }
+  ]
+}
+\`\`\``;
+      }
+
+      function refreshPromptPreview() {
+        promptPreviewCode.textContent = buildPrompt();
+      }
+
+      refreshPromptPreview();
+
+      weaknessInput.addEventListener('input', () => {
+        localStorage.setItem(STORAGE_WEAKNESS_KEY, weaknessInput.value);
+        refreshPromptPreview();
+      });
+
+      // Toast helper
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('is-show');
+        }, 2600);
+      }
+
+      // Image handling
+      function setImageFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('画像ファイルを選択または貼り付けてください');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          currentImageDataUrl = e.target.result;
+          previewImg.src = currentImageDataUrl;
+          reportChartImg.src = currentImageDataUrl;
+          previewWrap.classList.add('has-image');
+          reportChartRef.classList.add('has-image');
+
+          const kb = Math.round(file.size / 1024);
+          imageMeta.textContent = `${file.name || 'クリップボード画像'}（約 ${kb} KB）`;
+
+          stepCard1.classList.remove('is-active');
+          stepCard1.classList.add('is-done');
+          stepCard2.classList.add('is-active');
+          showToast('チャート画像を読み込みました！次はステップ2でプロンプトをコピーしてください');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function clearImage() {
+        currentImageDataUrl = null;
+        previewImg.removeAttribute('src');
+        reportChartImg.removeAttribute('src');
+        previewWrap.classList.remove('has-image');
+        reportChartRef.classList.remove('has-image');
+        fileInput.value = '';
+        stepCard1.classList.remove('is-done');
+        stepCard1.classList.add('is-active');
+      }
+
+      dropzone.addEventListener('click', () => fileInput.click());
+      dropzone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          setImageFile(e.target.files[0]);
+        }
+      });
+
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('is-dragover');
+      });
+
+      dropzone.addEventListener('dragleave', () => {
+        dropzone.classList.remove('is-dragover');
+      });
+
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('is-dragover');
+        const file = e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) setImageFile(file);
+      });
+
+      // Global paste for screenshot
+      window.addEventListener('paste', (e) => {
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (const item of items) {
+          if (item.type && item.type.startsWith('image/')) {
+            e.preventDefault();
+            const file = item.getAsFile();
+            if (file) setImageFile(file);
+            return;
+          }
+        }
+      });
+
+      // Zoom modal
+      function openZoom() {
+        if (!currentImageDataUrl) return;
+        zoomModalImg.src = currentImageDataUrl;
+        zoomModal.classList.add('is-open');
+      }
+
+      previewImg.addEventListener('click', openZoom);
+      reportChartImg.addEventListener('click', openZoom);
+      btnZoomImg.addEventListener('click', openZoom);
+      zoomModal.addEventListener('click', () => zoomModal.classList.remove('is-open'));
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') zoomModal.classList.remove('is-open');
+      });
+      btnClearImg.addEventListener('click', clearImage);
+
+      // Copy prompt
+      async function copyPrompt() {
+        const text = buildPrompt();
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const tmp = document.createElement('textarea');
+          tmp.value = text;
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand('copy');
+          document.body.removeChild(tmp);
+        }
+        stepCard2.classList.remove('is-active');
+        stepCard2.classList.add('is-done');
+        stepCard3.classList.add('is-active');
+        showToast('プロンプトをコピーしました！AIチャットに画像と一緒に貼ってください');
+      }
+
+      btnCopyPrompt.addEventListener('click', copyPrompt);
+
+      // Escape HTML safely
+      function esc(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Extract JSON from AI output
+      function extractJson(raw) {
+        const trimmed = raw.trim();
+        if (!trimmed) return null;
+
+        // 1. Try fenced json block
+        const fenceMatch = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
+        if (fenceMatch && fenceMatch[1]) {
+          try {
+            return JSON.parse(fenceMatch[1].trim());
+          } catch {}
+        }
+
+        // 2. Try direct parse
+        try {
+          return JSON.parse(trimmed);
+        } catch {}
+
+        // 3. Try outermost { ... }
+        const firstBrace = trimmed.indexOf('{');
+        const lastBrace = trimmed.lastIndexOf('}');
+        if (firstBrace !== -1 && lastBrace > firstBrace) {
+          try {
+            return JSON.parse(trimmed.slice(firstBrace, lastBrace + 1));
+          } catch {}
+        }
+        return null;
+      }
+
+      function confidenceClass(conf) {
+        const c = String(conf || '');
+        if (c.includes('はっきり')) return 'conf-high';
+        if (c.includes('たぶん')) return 'conf-mid';
+        return 'conf-low';
+      }
+
+      function isUnreadable(val) {
+        if (!val) return true;
+        const s = String(val).trim();
+        return s === '' || s === '読み取れない' || s.includes('読み取れない');
+      }
+
+      function renderStructuredReport(data, isSample = false) {
+        const info = data.chart_info || {};
+        const patterns = Array.isArray(data.patterns) ? data.patterns : [];
+        const keyLevels = Array.isArray(data.key_levels) ? data.key_levels : [];
+        const scenarios = data.scenarios || {};
+        const likely = Array.isArray(scenarios.likely_tendency) ? scenarios.likely_tendency : [];
+        const failed = Array.isArray(scenarios.if_failed) ? scenarios.if_failed : [];
+        const checkpoints = Array.isArray(data.daytrade_checkpoints) ? data.daytrade_checkpoints : [];
+        const pitfalls = Array.isArray(data.beginner_pitfalls) ? data.beginner_pitfalls : [];
+        const glossary = Array.isArray(data.glossary) ? data.glossary : [];
+
+        const stockName = info.stock_name || '読み取れない';
+        const timeframe = info.timeframe || '読み取れない';
+        const period = info.period || '読み取れない';
+
+        let html = '';
+
+        // 1. Chart info bar
+        html += `
+          <div class="meta-strip reveal" style="animation-delay:0.02s">
+            <div>
+              <div class="meta-cell-label">銘柄名・コード</div>
+              <div class="meta-cell-value ${isUnreadable(stockName) ? 'is-unreadable' : ''}">${esc(stockName)}</div>
+            </div>
+            <div>
+              <div class="meta-cell-label">足の種類</div>
+              <div class="meta-cell-value ${isUnreadable(timeframe) ? 'is-unreadable' : ''}">${esc(timeframe)}</div>
+            </div>
+            <div>
+              <div class="meta-cell-label">表示期間・時間帯</div>
+              <div class="meta-cell-value ${isUnreadable(period) ? 'is-unreadable' : ''}">${esc(period)}</div>
+            </div>
+          </div>
+        `;
+
+        if (info.overall_summary) {
+          html += `
+            <div class="summary-box reveal" style="animation-delay:0.06s">
+              ${esc(info.overall_summary)}
+            </div>
+          `;
+        }
+
+        // 2. Patterns
+        html += `
+          <section class="section-block reveal" style="animation-delay:0.1s">
+            <div class="section-heading">
+              <h2>見えているチャートの形</h2>
+              <span class="section-count">${patterns.length} 件</span>
+            </div>
+            ${patterns.length > 0 ? `
+              <div class="pattern-grid">
+                ${patterns.map((p) => `
+                  <article class="pattern-card">
+                    <div class="pattern-card-top">
+                      <div class="pattern-name">${esc(p.name || '名称なし')}</div>
+                      <span class="conf-badge ${confidenceClass(p.confidence)}">${esc(p.confidence || '形になりかけ')}</span>
+                    </div>
+                    <div class="pattern-loc">場所：${esc(p.location || '読み取れない')}</div>
+                    <div class="pattern-desc">${esc(p.explanation || '')}</div>
+                    ${p.term_note ? `<div class="pattern-term">用語メモ：${esc(p.term_note)}</div>` : ''}
+                  </article>
+                `).join('')}
+              </div>
+            ` : `<p style="font-size:0.86rem; color:var(--ink-muted);">明確な定型パターンは読み取れませんでした。</p>`}
+          </section>
+        `;
+
+        // 3. Key Price Levels
+        html += `
+          <section class="section-block reveal" style="animation-delay:0.14s">
+            <div class="section-heading">
+              <h2>意識されやすい価格・ライン</h2>
+              <span class="section-count">${keyLevels.length} 件</span>
+            </div>
+            ${keyLevels.length > 0 ? `
+              <div class="levels-list">
+                ${keyLevels.map((lv) => `
+                  <div class="level-item">
+                    <div class="level-top">
+                      <span class="level-type">${esc(lv.type || '節目')}</span>
+                      <span class="level-price">${esc(lv.price || '読み取れない')}</span>
+                    </div>
+                    <div class="level-reason">${esc(lv.reason || '')}</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `<p style="font-size:0.86rem; color:var(--ink-muted);">画像から明確に意識される価格帯は読み取れませんでした。</p>`}
+          </section>
+        `;
+
+        // 4. Scenarios (Both sides)
+        html += `
+          <section class="section-block reveal" style="animation-delay:0.18s">
+            <div class="section-heading">
+              <h2>このあとの展開（セオリーとダマシの両面）</h2>
+            </div>
+            <div class="scenario-grid">
+              <div class="scenario-card scenario-main">
+                <div class="scenario-title">一般的に起きやすい傾向</div>
+                <ul class="bullet-list">
+                  ${likely.length ? likely.map((s) => `<li>${esc(s)}</li>`).join('') : '<li>記載なし</li>'}
+                </ul>
+              </div>
+              <div class="scenario-card scenario-alt">
+                <div class="scenario-title">起きなかったとき（ダマシ・否定）の傾向</div>
+                <ul class="bullet-list">
+                  ${failed.length ? failed.map((s) => `<li>${esc(s)}</li>`).join('') : '<li>記載なし</li>'}
+                </ul>
+              </div>
+            </div>
+          </section>
+        `;
+
+        // 5. Daytrade Checkpoints
+        html += `
+          <section class="section-block reveal" style="animation-delay:0.22s">
+            <div class="section-heading">
+              <h2>デイトレードで確認するポイント</h2>
+            </div>
+            <ul class="checkpoint-list">
+              ${checkpoints.length ? checkpoints.map((cp, idx) => `
+                <li class="checkpoint-item">
+                  <span class="checkpoint-icon">${idx + 1}</span>
+                  <span>${esc(cp)}</span>
+                </li>
+              `).join('') : '<li class="checkpoint-item"><span>記載なし</span></li>'}
+            </ul>
+          </section>
+        `;
+
+        // 6. Beginner pitfalls
+        html += `
+          <section class="section-block reveal" style="animation-delay:0.26s">
+            <div class="section-heading">
+              <h2>初心者がやりがちな失敗とのつながり</h2>
+            </div>
+            <div class="mistake-box">
+              <ul class="bullet-list">
+                ${pitfalls.length ? pitfalls.map((m) => `<li>${esc(m)}</li>`).join('') : '<li>記載なし</li>'}
+              </ul>
+            </div>
+          </section>
+        `;
+
+        // 7. Glossary
+        if (glossary.length > 0) {
+          html += `
+            <section class="section-block reveal" style="animation-delay:0.30s">
+              <div class="section-heading">
+                <h2>専門用語ミニ辞典</h2>
+                <span class="section-count">${glossary.length} 語</span>
+              </div>
+              <div class="glossary-grid">
+                ${glossary.map((g) => `
+                  <div class="glossary-item">
+                    <div class="glossary-term">${esc(g.term || '')}</div>
+                    <div class="glossary-def">${esc(g.meaning || '')}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          `;
+        }
+
+        reportDynamicBody.innerHTML = html;
+        emptyState.style.display = 'none';
+        reportContent.classList.add('is-visible');
+        sampleBanner.classList.toggle('is-visible', isSample);
+        if (!isSample) {
+          stepCard3.classList.remove('is-active');
+          stepCard3.classList.add('is-done');
+        }
+      }
+
+      function renderRawFallback(rawText) {
+        reportDynamicBody.innerHTML = `
+          <div class="section-block reveal">
+            <div class="section-heading">
+              <h2>AIの解説（テキスト表示）</h2>
+            </div>
+            <div class="raw-fallback">${esc(rawText)}</div>
+          </div>
+        `;
+        emptyState.style.display = 'none';
+        reportContent.classList.add('is-visible');
+        sampleBanner.classList.remove('is-visible');
+      }
+
+      function processResponseInput() {
+        const raw = aiResponseInput.value.trim();
+        parseNotice.classList.remove('is-visible');
+        if (!raw) {
+          showToast('AIの返答を貼り付けてください');
+          return;
+        }
+        const parsed = extractJson(raw);
+        if (parsed && (parsed.chart_info || parsed.patterns || parsed.scenarios)) {
+          renderStructuredReport(parsed, false);
+          showToast('解説を表示しました！');
+        } else {
+          parseNotice.textContent = 'JSON形式として読み取れなかったため、テキストのまま表示しました。プロンプトの末尾（JSON形式）まで含めてAIに送るとカード形式で整形されます。';
+          parseNotice.classList.add('is-visible');
+          renderRawFallback(raw);
+        }
+      }
+
+      btnRenderResponse.addEventListener('click', processResponseInput);
+
+      // Auto-parse immediately when pasting into textarea
+      aiResponseInput.addEventListener('paste', () => {
+        setTimeout(() => {
+          if (aiResponseInput.value.trim().length > 20) {
+            processResponseInput();
+          }
+        }, 40);
+      });
+
+      btnClearResponse.addEventListener('click', () => {
+        aiResponseInput.value = '';
+        parseNotice.classList.remove('is-visible');
+        stepCard3.classList.remove('is-done');
+      });
+
+      // Sample data (fictional example for UI preview)
+      const SAMPLE_REPORT = {
+        chart_info: {
+          stock_name: '三菱UFJ（8306）※表示確認用サンプル',
+          timeframe: '5分足',
+          period: '当日 9:00〜10:15頃',
+          overall_summary: '寄り付き直後に上方向へ大きく動いたあと、9:15の高値付近で上値が重くなり、高値を切り下げながら下値を1,820円付近で支える持ち合いの形になりかけています。出来高は寄り付き直後が最も多く、その後は徐々に落ち着く傾向が見られます。'
+        },
+        patterns: [
+          {
+            name: '長い上ヒゲ（陰線）',
+            location: '9:10〜9:15頃・1,845円付近',
+            confidence: 'はっきり',
+            explanation: '寄り付き後の高値圏で一時1,845円まで上昇したものの、終値では大きく押し戻されて長い上ヒゲを残しています。',
+            term_note: '上ヒゲ：一度上がった価格が、その時間足の終わりまでに売り戻された跡。上に売り圧力がたまりやすいサインとされます。'
+          },
+          {
+            name: '下降三角持ち合い（ディセンディング・トライアングル）',
+            location: '9:15〜10:10頃・1,820円〜1,840円の価格帯',
+            confidence: 'たぶん',
+            explanation: '下値は1,820円付近で複数回止まっている一方、戻りの高値は1,845円 → 1,836円 → 1,830円と少しずつ切り下がっています。',
+            term_note: '下降三角持ち合い：下値の水平ラインは守られているが、高値が切り下がって値幅が狭くなる形。'
+          },
+          {
+            name: '出来高の急増',
+            location: '9:00〜9:10頃・寄り付き直後',
+            confidence: 'はっきり',
+            explanation: 'その後の時間帯と比べて棒グラフが突出しており、寄り付き15分間の売買が集中した価格帯になっています。',
+            term_note: '出来高：その時間帯に成立した株数。多い価格帯ほど「そこで買った・売った人」が多く、後から意識されやすいです。'
+          },
+          {
+            name: '下ヒゲを伴う下げ止まり兆候',
+            location: '10:05頃・1,820円付近',
+            confidence: '形になりかけ',
+            explanation: '1,820円を一瞬下抜けたあとに戻して下ヒゲをつけており、この水準での買い支えが試されている途中です。',
+            term_note: '下ヒゲ：一度下がった価格が買い戻された跡。安値圏で続くと下げ止まりの候補として見られやすいです。'
+          }
+        ],
+        key_levels: [
+          {
+            type: '直近高値',
+            price: '1,845円付近',
+            reason: '寄り付き15分（9:00〜9:15）の高値であり、長い上ヒゲが出た価格帯。'
+          },
+          {
+            type: '直近安値',
+            price: '1,820円付近',
+            reason: '9:30以降に複数回下げ止まっている水平ライン（サポート候補）。'
+          },
+          {
+            type: '移動平均線',
+            price: '1,828円付近（5本線）',
+            reason: '短期の勢いを測る目安として、戻りの頭を抑えやすい位置にあります。'
+          },
+          {
+            type: '窓',
+            price: '読み取れない',
+            reason: '前日終値の位置が画像に含まれていないため、窓の有無は読み取れません。'
+          }
+        ],
+        scenarios: {
+          likely_tendency: [
+            '1,820円付近の水平ラインを出来高を伴って明確に下抜けると、下値で支えていた人の損切りが重なり、下方向へ動きやすい傾向があります。',
+            '反対に、切り下がる高値のライン（1,830円付近）を上抜けて止まれると、空売りの買い戻しを巻き込んで反発しやすい傾向があります。'
+          ],
+          if_failed: [
+            '1,820円を一瞬だけ割ったあとにすぐ1,820円より上へ戻す「下抜けのダマシ」になると、慌てて売った人の買い戻しでレンジ上限（1,835円付近）まで一気に戻されやすい傾向があります。',
+            '寄り付き15分の高値・安値付近は戻されやすいため、抜けた直後の1本だけで方向が決まらず、10:30前後まで小幅な往来が続くこともよくあります。'
+          ]
+        },
+        daytrade_checkpoints: [
+          '1,820円付近を割る／超える瞬間に、ローソク足の確定まで待ったとき「抜けた側で止まれるか」を確認する',
+          '抜けたときの出来高が、直前の静かな時間帯より明らかに増えているかを確認する',
+          '「下げ止まり」を見る場合は、1本の下ヒゲだけで判断せず、次の足で安値を切り上げられるかを確認する',
+          '「戻り」を見る場合は、直近の戻り高値（1,830円付近）や移動平均線付近で上ヒゲや陰線が出やすいかを観察する'
+        ],
+        beginner_pitfalls: [
+          '「抜けたところで飛びついて戻される」クセとのつながり：1,820円を1円割った瞬間や、9:15の高値1,845円付近での上ヒゲ中に飛びつくと、すぐレンジ内に戻されて含み損になりやすい場面です。',
+          '値幅が狭くなっている持ち合いの中央付近では、上下どちらにも振れやすく方向感がないため、焦って動くと往復で損切りになりやすい傾向があります。',
+          '「損切りが遅れる」クセ対策として、もし1,820円や1,845円など根拠にしたラインを明確に逆行したら、迷う前に逆指値が機能する位置を事前に確認しておく視点が大切です。'
+        ],
+        glossary: [
+          { term: '上ヒゲ・下ヒゲ', meaning: 'ローソク足の上下に伸びる細い線。その時間帯に一度つけた高値・安値から押し戻された幅を表します。' },
+          { term: 'サポート（支持線）', meaning: '価格が下がってきたときに何度も下げ止まりやすい水平ラインや価格帯のこと。' },
+          { term: 'ダマシ（フェイクブレイク）', meaning: '高値・安値を抜けたように見えた直後に、逆方向へ素早く戻されてしまう動きのこと。' },
+          { term: '移動平均線', meaning: '直近一定本数の終値の平均をつないだ線。短期のトレンドや戻りの目安として見られやすいです。' }
+        ]
+      };
+
+      function showSample() {
+        renderStructuredReport(SAMPLE_REPORT, true);
+        showToast('表示確認用のサンプル解説を読み込みました');
+      }
+
+      function closeSampleAndResetView() {
+        sampleBanner.classList.remove('is-visible');
+        reportContent.classList.remove('is-visible');
+        emptyState.style.display = 'flex';
+      }
+
+      btnLoadSample.addEventListener('click', showSample);
+      btnEmptySample.addEventListener('click', showSample);
+      btnCloseSample.addEventListener('click', closeSampleAndResetView);
+
+      btnResetAll.addEventListener('click', () => {
+        clearImage();
+        aiResponseInput.value = '';
+        parseNotice.classList.remove('is-visible');
+        stepCard2.classList.remove('is-done', 'is-active');
+        stepCard3.classList.remove('is-done', 'is-active');
+        closeSampleAndResetView();
+        showToast('画面をクリアしました');
+      });
+    })();
+  </script>
+</body>
+</html>
