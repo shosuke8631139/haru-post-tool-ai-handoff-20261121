@@ -10,6 +10,24 @@ OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
     {
+        "id": "inflation-and-assets-asakura",
+        "file": "インフレと資産_投稿セット.md",
+        "title": "朝倉慶『株はもう下がらない』から考えるインフレと資産",
+        "sourceTitle": "参考動画：朝倉慶『株はもう下がらない』本要約",
+        "sourceUrl": "https://youtu.be/A9b5A83M_5M",
+        "updatedAt": "2026年12月4日",
+        "personal": "インフレと資産_個人版_インフォグラフィック.png",
+        "studio": "インフレと資産_スタジオ版_インフォグラフィック.png",
+        "video": "インフレと資産_個人版_動画.mp4",
+        "poster": "インフレと資産_個人版_ポスター.png",
+        "videoLabel": "インフレと資産・個人版 131秒",
+        "videoDuration": "131秒",
+        "studioVideo": "インフレと資産_スタジオ版_動画.mp4",
+        "studioPoster": "インフレと資産_スタジオ版_ポスター.png",
+        "studioVideoLabel": "インフレと資産・スタジオ版 140秒",
+        "studioVideoDuration": "140秒",
+    },
+    {
         "id": "daytrade-review-studio",
         "file": "デイトレ振り返りスタジオ_投稿セット.md",
         "title": "日本株デイトレ振り返りスタジオ：毎日15:50に50銘柄を自動で振り返れるアプリを0円自作した話",
