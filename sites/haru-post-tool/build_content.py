@@ -10,6 +10,24 @@ OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
     {
+        "id": "investor-fathers-lessons",
+        "file": "投資家の父の教え_投稿セット.md",
+        "title": "たーちゃん『投資家の父から娘への教え』から考える株を見る６つの視点",
+        "sourceTitle": "参考動画：たーちゃん『50万円を50億円に増やした 投資家の父から娘への教え』本要約",
+        "sourceUrl": "https://youtu.be/uzaK5RlCl_8",
+        "updatedAt": "2026年12月5日",
+        "personal": "投資家の父の教え_個人版_インフォグラフィック.png",
+        "studio": "投資家の父の教え_スタジオ版_インフォグラフィック.png",
+        "video": "投資家の父の教え_個人版_動画.mp4",
+        "poster": "投資家の父の教え_個人版_ポスター.png",
+        "videoLabel": "投資家の父の教え・個人版 143秒",
+        "videoDuration": "143秒",
+        "studioVideo": "投資家の父の教え_スタジオ版_動画.mp4",
+        "studioPoster": "投資家の父の教え_スタジオ版_ポスター.png",
+        "studioVideoLabel": "投資家の父の教え・スタジオ版 153秒",
+        "studioVideoDuration": "153秒",
+    },
+    {
         "id": "ignorance-and-awareness",
         "file": "思い込みと無知_投稿セット.md",
         "title": "橘玲『バカと無知』から考える思い込みに気づく６つの視点",
