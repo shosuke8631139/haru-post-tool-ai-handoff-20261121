@@ -10,6 +10,24 @@ OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
     {
+        "id": "ignorance-and-awareness",
+        "file": "思い込みと無知_投稿セット.md",
+        "title": "橘玲『バカと無知』から考える思い込みに気づく６つの視点",
+        "sourceTitle": "参考動画：橘玲『バカと無知』本要約",
+        "sourceUrl": "https://youtu.be/bsVjs_kbRso",
+        "updatedAt": "2026年12月5日",
+        "personal": "思い込みと無知_個人版_インフォグラフィック.png",
+        "studio": "思い込みと無知_スタジオ版_インフォグラフィック.png",
+        "video": "思い込みと無知_個人版_動画.mp4",
+        "poster": "思い込みと無知_個人版_ポスター.png",
+        "videoLabel": "思い込みと無知・個人版 155秒",
+        "videoDuration": "155秒",
+        "studioVideo": "思い込みと無知_スタジオ版_動画.mp4",
+        "studioPoster": "思い込みと無知_スタジオ版_ポスター.png",
+        "studioVideoLabel": "思い込みと無知・スタジオ版 166秒",
+        "studioVideoDuration": "166秒",
+    },
+    {
         "id": "inflation-and-assets-asakura",
         "file": "インフレと資産_投稿セット.md",
         "title": "朝倉慶『株はもう下がらない』から考えるインフレと資産",
