@@ -10,6 +10,24 @@ OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
     {
+        "id": "money-life-habits-miura",
+        "file": "お金と暮らしの習慣_投稿セット.md",
+        "title": "三浦さやか『お金のある人生』から考える暮らしを整える習慣",
+        "sourceTitle": "参考動画：三浦さやか『お金のある人生』を叶える習慣",
+        "sourceUrl": "https://youtu.be/IRZE0_ic-bA",
+        "updatedAt": "2026年12月5日",
+        "personal": "お金と暮らしの習慣_個人版_インフォグラフィック.png",
+        "studio": "お金と暮らしの習慣_スタジオ版_インフォグラフィック.png",
+        "video": "お金と暮らしの習慣_個人版_動画.mp4",
+        "poster": "お金と暮らしの習慣_個人版_ポスター.png",
+        "videoLabel": "お金と暮らしの習慣・個人版 138秒",
+        "videoDuration": "138秒",
+        "studioVideo": "お金と暮らしの習慣_スタジオ版_動画.mp4",
+        "studioPoster": "お金と暮らしの習慣_スタジオ版_ポスター.png",
+        "studioVideoLabel": "お金と暮らしの習慣・スタジオ版 149秒",
+        "studioVideoDuration": "149秒",
+    },
+    {
         "id": "investor-fathers-lessons",
         "file": "投資家の父の教え_投稿セット.md",
         "title": "たーちゃん『投資家の父から娘への教え』から考える株を見る６つの視点",
