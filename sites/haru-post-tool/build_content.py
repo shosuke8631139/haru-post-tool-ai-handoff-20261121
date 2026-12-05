@@ -10,6 +10,24 @@ OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
     {
+        "id": "future-self-muraoka",
+        "file": "未来に向かう自分の変え方_投稿セット.md",
+        "title": "村岡大樹『自分の変え方』から考える未来への５ステップ",
+        "sourceTitle": "参考動画：村岡大樹『自分の変え方』本要約",
+        "sourceUrl": "https://youtu.be/yLWOGJsBALA",
+        "updatedAt": "2026年12月6日",
+        "personal": "未来に向かう自分の変え方_個人版_インフォグラフィック.png",
+        "studio": "未来に向かう自分の変え方_スタジオ版_インフォグラフィック.png",
+        "video": "未来に向かう自分の変え方_個人版_動画.mp4",
+        "poster": "未来に向かう自分の変え方_個人版_ポスター.png",
+        "videoLabel": "自分の変え方・個人版 149秒",
+        "videoDuration": "149秒",
+        "studioVideo": "未来に向かう自分の変え方_スタジオ版_動画.mp4",
+        "studioPoster": "未来に向かう自分の変え方_スタジオ版_ポスター.png",
+        "studioVideoLabel": "自分の変え方・スタジオ版 160秒",
+        "studioVideoDuration": "160秒",
+    },
+    {
         "id": "money-life-habits-miura",
         "file": "お金と暮らしの習慣_投稿セット.md",
         "title": "三浦さやか『お金のある人生』から考える暮らしを整える習慣",
