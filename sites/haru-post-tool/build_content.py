@@ -10,6 +10,24 @@ OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
     {
+        "id": "life-update-ikeda",
+        "file": "人生アップデート_投稿セット.md",
+        "title": "池田貴将『人生アップデート大全』から考える自分のペースで続ける習慣",
+        "sourceTitle": "参考動画：池田貴将『人生アップデート大全』本要約",
+        "sourceUrl": "https://youtu.be/MjVWwtpuPyU",
+        "updatedAt": "2026年12月8日",
+        "personal": "人生アップデート_個人版_インフォグラフィック.png",
+        "studio": "人生アップデート_スタジオ版_インフォグラフィック.png",
+        "video": "人生アップデート_個人版_動画.mp4",
+        "poster": "人生アップデート_個人版_ポスター.png",
+        "videoLabel": "人生アップデート・個人版 146秒",
+        "videoDuration": "146秒",
+        "studioVideo": "人生アップデート_スタジオ版_動画.mp4",
+        "studioPoster": "人生アップデート_スタジオ版_ポスター.png",
+        "studioVideoLabel": "人生アップデート・スタジオ版 156秒",
+        "studioVideoDuration": "156秒",
+    },
+    {
         "id": "mindful-burden-suzuki",
         "file": "心の負担を見つめる_投稿セット.md",
         "title": "鈴木祐『最高の状態 無』から考える心の負担を見つめるヒント",
