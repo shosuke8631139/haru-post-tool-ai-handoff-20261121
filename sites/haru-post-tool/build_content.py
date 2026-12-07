@@ -10,6 +10,24 @@ OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
     {
+        "id": "mindful-burden-suzuki",
+        "file": "心の負担を見つめる_投稿セット.md",
+        "title": "鈴木祐『最高の状態 無』から考える心の負担を見つめるヒント",
+        "sourceTitle": "参考動画：鈴木祐『最高の状態 無』本要約",
+        "sourceUrl": "https://youtu.be/xCiXaB2XbDQ",
+        "updatedAt": "2026年12月8日",
+        "personal": "心の負担を見つめる_個人版_インフォグラフィック.png",
+        "studio": "心の負担を見つめる_スタジオ版_インフォグラフィック.png",
+        "video": "心の負担を見つめる_個人版_動画.mp4",
+        "poster": "心の負担を見つめる_個人版_ポスター.png",
+        "videoLabel": "心の負担を見つめる・個人版 139秒",
+        "videoDuration": "139秒",
+        "studioVideo": "心の負担を見つめる_スタジオ版_動画.mp4",
+        "studioPoster": "心の負担を見つめる_スタジオ版_ポスター.png",
+        "studioVideoLabel": "心の負担を見つめる・スタジオ版 148秒",
+        "studioVideoDuration": "148秒",
+    },
+    {
         "id": "future-self-muraoka",
         "file": "未来に向かう自分の変え方_投稿セット.md",
         "title": "村岡大樹『自分の変え方』から考える未来への５ステップ",
