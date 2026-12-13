@@ -9,6 +9,22 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'hotel-az-location-economics',
+     'file': 'ホテルAZと立地の経済学_投稿セット.md',
+     'title': '駅前じゃないのになぜ選ばれる？ホテルAZと立地の経済学',
+     'sourceTitle': '参考動画：ホテルAZと立地戦略',
+     'sourceUrl': 'https://youtu.be/sIvjPxXq8G4',
+     'updatedAt': '2026年12月14日',
+     'personal': 'ホテルAZと立地の経済学_個人版_インフォグラフィック.png',
+     'studio': 'ホテルAZと立地の経済学_スタジオ版_インフォグラフィック.png',
+     'video': 'ホテルAZと立地の経済学_個人版_動画.mp4',
+     'poster': 'ホテルAZと立地の経済学_個人版_ポスター.png',
+     'videoLabel': '個人版 149秒',
+     'videoDuration': '149秒',
+     'studioVideo': 'ホテルAZと立地の経済学_スタジオ版_動画.mp4',
+     'studioPoster': 'ホテルAZと立地の経済学_スタジオ版_ポスター.png',
+     'studioVideoLabel': 'スタジオ版 158秒',
+     'studioVideoDuration': '158秒'},
     {'id': 'seven-trading-pitfalls',
      'file': '取引で見直したい７つの落とし穴_投稿セット.md',
      'title': 'デイトレードから考える取引の７つの落とし穴',
