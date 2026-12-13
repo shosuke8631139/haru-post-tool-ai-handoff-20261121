@@ -837,11 +837,16 @@ def plain(value: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", value).strip()
 
 
+def readable_post(value: str) -> str:
+    """Separate adjacent Japanese sentences without changing their text."""
+    return re.sub(r'([。！？](?:[」』）】])?)(?=[^\s」』）】])', r'\1\n\n', value)
+
+
 def build_post(config: dict) -> dict:
     source = ROOT / "outputs" / config["file"]
     text = source.read_text(encoding="utf-8")
-    long_post = plain(section(text, "長文投稿", "約500文字投稿"))
-    medium_post = plain(section(text, "約500文字投稿", "X用・140文字以内"))
+    long_post = readable_post(plain(section(text, "長文投稿", "約500文字投稿")))
+    medium_post = readable_post(plain(section(text, "約500文字投稿", "X用・140文字以内")))
     x_post = plain(section(text, "X用・140文字以内", "ハッシュタグ候補"))
     image_heading = "画像内テキスト案" if "## 画像内テキスト案" in text else "画像内テキスト"
     hashtag_block = section(text, "ハッシュタグ候補", image_heading)
