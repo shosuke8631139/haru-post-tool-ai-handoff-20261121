@@ -9,6 +9,22 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'seven-trading-pitfalls',
+     'file': '取引で見直したい７つの落とし穴_投稿セット.md',
+     'title': 'デイトレードから考える取引の７つの落とし穴',
+     'sourceTitle': '参考動画：『デイトレード』７つの大罪',
+     'sourceUrl': 'https://youtu.be/XPNXqYHGAV0',
+     'updatedAt': '2026年12月13日',
+     'personal': '取引で見直したい７つの落とし穴_個人版_インフォグラフィック.png',
+     'studio': '取引で見直したい７つの落とし穴_スタジオ版_インフォグラフィック.png',
+     'video': '取引で見直したい７つの落とし穴_個人版_動画.mp4',
+     'poster': '取引で見直したい７つの落とし穴_個人版_ポスター.png',
+     'videoLabel': '個人版 146秒',
+     'videoDuration': '146秒',
+     'studioVideo': '取引で見直したい７つの落とし穴_スタジオ版_動画.mp4',
+     'studioPoster': '取引で見直したい７つの落とし穴_スタジオ版_ポスター.png',
+     'studioVideoLabel': 'スタジオ版 157秒',
+     'studioVideoDuration': '157秒'},
     {'id': 'art-of-spending',
      'file': 'お金の使い方を考える_投稿セット.md',
      'title': '貯めると使うのバランスを考える',
