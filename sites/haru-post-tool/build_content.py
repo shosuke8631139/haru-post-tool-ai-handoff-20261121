@@ -9,6 +9,22 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'shopping-installments-economics',
+     'file': '通販の仕組みと経済学_投稿セット.md',
+     'title': '金利負担なのに、なぜ売れる？通販の仕組みと経済学',
+     'sourceTitle': '参考動画：ジャパネットの通販の仕組み',
+     'sourceUrl': 'https://youtu.be/mbvi84kWwdE',
+     'updatedAt': '2026年12月14日',
+     'personal': '通販の仕組みと経済学_個人版_インフォグラフィック.png',
+     'studio': '通販の仕組みと経済学_スタジオ版_インフォグラフィック.png',
+     'video': '通販の仕組みと経済学_個人版_動画.mp4',
+     'poster': '通販の仕組みと経済学_個人版_ポスター.png',
+     'videoLabel': '個人版 142秒',
+     'videoDuration': '142秒',
+     'studioVideo': '通販の仕組みと経済学_スタジオ版_動画.mp4',
+     'studioPoster': '通販の仕組みと経済学_スタジオ版_ポスター.png',
+     'studioVideoLabel': 'スタジオ版 153秒',
+     'studioVideoDuration': '153秒'},
     {'id': 'hotel-az-location-economics',
      'file': 'ホテルAZと立地の経済学_投稿セット.md',
      'title': '駅前じゃないのになぜ選ばれる？ホテルAZと立地の経済学',
