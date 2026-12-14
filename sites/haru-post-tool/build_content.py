@@ -9,6 +9,22 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'sustainable-management-economics',
+     'file': '無理なく続ける経営の経済学_投稿セット.md',
+     'title': 'がんばらないのに、なぜ続く？人を大切にする経営と経済学',
+     'sourceTitle': '参考動画：ケーズデンキの経営方針',
+     'sourceUrl': 'https://youtu.be/n7KrqUQAwKI',
+     'updatedAt': '2026年12月14日',
+     'personal': '無理なく続ける経営の経済学_個人版_インフォグラフィック.png',
+     'studio': '無理なく続ける経営の経済学_スタジオ版_インフォグラフィック.png',
+     'video': '無理なく続ける経営の経済学_個人版_動画.mp4',
+     'poster': '無理なく続ける経営の経済学_個人版_ポスター.png',
+     'videoLabel': '個人版 147秒',
+     'videoDuration': '147秒',
+     'studioVideo': '無理なく続ける経営の経済学_スタジオ版_動画.mp4',
+     'studioPoster': '無理なく続ける経営の経済学_スタジオ版_ポスター.png',
+     'studioVideoLabel': 'スタジオ版 156秒',
+     'studioVideoDuration': '156秒'},
     {'id': 'shopping-installments-economics',
      'file': '通販の仕組みと経済学_投稿セット.md',
      'title': '金利負担なのに、なぜ売れる？通販の仕組みと経済学',
