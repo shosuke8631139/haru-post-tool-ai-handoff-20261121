@@ -9,6 +9,22 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'seria-100-yen-economics',
+     'file': 'セリアと100円の経済学_投稿セット.md',
+     'title': '100円でなぜ成り立つ？セリアと制約の経済学',
+     'sourceTitle': '参考動画：セリアの経営戦略',
+     'sourceUrl': 'https://youtu.be/Cc5C0a5S1K4',
+     'updatedAt': '2026年12月15日',
+     'personal': 'セリアと100円の経済学_個人版_インフォグラフィック.png',
+     'studio': 'セリアと100円の経済学_スタジオ版_インフォグラフィック.png',
+     'video': 'セリアと100円の経済学_個人版_動画.mp4',
+     'poster': 'セリアと100円の経済学_個人版_ポスター.png',
+     'videoLabel': '個人版 146秒',
+     'videoDuration': '146秒',
+     'studioVideo': 'セリアと100円の経済学_スタジオ版_動画.mp4',
+     'studioPoster': 'セリアと100円の経済学_スタジオ版_ポスター.png',
+     'studioVideoLabel': 'スタジオ版 155秒',
+     'studioVideoDuration': '155秒'},
     {'id': 'sustainable-management-economics',
      'file': '無理なく続ける経営の経済学_投稿セット.md',
      'title': 'がんばらないのに、なぜ続く？人を大切にする経営と経済学',
