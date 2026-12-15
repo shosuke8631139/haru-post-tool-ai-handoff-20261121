@@ -9,21 +9,6 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
-    {'id': 'daily-intel-briefing',
-     'file': '朝5分のデイトレ作戦盤_投稿セット.md',
-     'title': '朝5分のデイトレ作戦盤：毎朝の米国市場・注目銘柄・チェックリストを1画面にまとめた話',
-     'sourceTitle': '自作ツール：デイリー・インテリジェンス速報（朝5分のデイトレ作戦盤）',
-     'sourceUrl': 'https://daytrade-mastery-2026.netlify.app/daily_intel.html',
-     'sourceLabel': '朝の作戦盤を開く',
-     'updatedAt': '2026年12月16日',
-     'images': [
-         ('米国市場・日経先物の朝シナリオ', '朝5分のデイトレ作戦盤_画像1.png'),
-         ('毎朝5分の飛びつき防止チェックリスト', '朝5分のデイトレ作戦盤_画像2.png'),
-     ],
-     'video': '朝5分のデイトレ作戦盤_ショート動画.mp4',
-     'poster': '朝5分のデイトレ作戦盤_ポスター.png',
-     'videoLabel': '朝の作戦盤・紹介リール 60秒',
-     'videoDuration': '60秒'},
     {'id': 'seria-100-yen-economics',
      'file': 'セリアと100円の経済学_投稿セット.md',
      'title': '100円でなぜ成り立つ？セリアと制約の経済学',
