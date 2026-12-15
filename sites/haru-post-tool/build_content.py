@@ -9,6 +9,21 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'yoritsuki-briefing',
+     'file': '朝6時20分の相場ブリーフィング_投稿セット.md',
+     'title': '朝6:20の相場ブリーフィング：米国引けから日本株の作戦まで1画面で整う毎朝ツール',
+     'sourceTitle': '自作ツール：寄り付き前ブリーフィング（毎朝6:20ごろ自動更新）',
+     'sourceUrl': 'https://yoritsuki-briefing-e23394.netlify.app/',
+     'sourceLabel': '寄り付き前ブリーフィングを開く',
+     'updatedAt': '2026年12月16日',
+     'images': [
+         ('毎朝6:20自動更新のトップ画面', '朝6時20分の相場ブリーフィング_画像1.png'),
+         ('101銘柄の4視点スクリーナー', '朝6時20分の相場ブリーフィング_画像2.png'),
+     ],
+     'video': '朝6時20分の相場ブリーフィング_ショート動画.mp4',
+     'poster': '朝6時20分の相場ブリーフィング_ポスター.png',
+     'videoLabel': '朝6:20ブリーフィング・紹介リール 53秒',
+     'videoDuration': '53秒'},
     {'id': 'seria-100-yen-economics',
      'file': 'セリアと100円の経済学_投稿セット.md',
      'title': '100円でなぜ成り立つ？セリアと制約の経済学',
