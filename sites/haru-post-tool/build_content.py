@@ -9,6 +9,22 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'iris-experience-innovation',
+     'file': '経験を価値に変える_投稿セット.md',
+     'title': '経験が、次の価値になる。アイリスオーヤマと人材の経済学',
+     'sourceTitle': '参考動画：アイリスオーヤマと経験を生かす仕組み',
+     'sourceUrl': 'https://youtu.be/78iJb80jFLg',
+     'updatedAt': '2026年12月17日',
+     'personal': '経験を価値に変える_個人版_インフォグラフィック.png',
+     'studio': '経験を価値に変える_スタジオ版_インフォグラフィック.png',
+     'video': '経験を価値に変える_個人版_動画.mp4',
+     'poster': '経験を価値に変える_個人版_ポスター.png',
+     'videoLabel': '個人版 164秒',
+     'videoDuration': '164秒',
+     'studioVideo': '経験を価値に変える_スタジオ版_動画.mp4',
+     'studioPoster': '経験を価値に変える_スタジオ版_ポスター.png',
+     'studioVideoLabel': 'スタジオ版 174秒',
+     'studioVideoDuration': '174秒'},
     {'id': 'yoritsuki-briefing',
      'file': '朝6時20分の相場ブリーフィング_投稿セット.md',
      'title': 'AIを使う側から、AIで「自分の道具」をつくる側へ。（寄り付き前ブリーフィング実例）',
