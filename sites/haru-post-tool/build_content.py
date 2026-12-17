@@ -9,6 +9,22 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'free-games-economics',
+     'file': '無料ゲームと課金の経済学_投稿セット.md',
+     'title': '無料ゲームは、どう成り立つ？ 課金と選択の経済学',
+     'sourceTitle': '参考動画：無料ゲームの収益とガチャの仕組み',
+     'sourceUrl': 'https://youtu.be/ZeCyNQ5EwkU',
+     'updatedAt': '2026年12月17日',
+     'personal': '無料ゲームと課金の経済学_個人版_インフォグラフィック.png',
+     'studio': '無料ゲームと課金の経済学_スタジオ版_インフォグラフィック.png',
+     'video': '無料ゲームと課金の経済学_個人版_動画.mp4',
+     'poster': '無料ゲームと課金の経済学_個人版_ポスター.png',
+     'videoLabel': '個人版 124秒',
+     'videoDuration': '124秒',
+     'studioVideo': '無料ゲームと課金の経済学_スタジオ版_動画.mp4',
+     'studioPoster': '無料ゲームと課金の経済学_スタジオ版_ポスター.png',
+     'studioVideoLabel': 'スタジオ版 132秒',
+     'studioVideoDuration': '132秒'},
     {'id': 'wages-living-economics',
      'file': '給料と暮らしの経済学_投稿セット.md',
      'title': '給料が増えても、なぜ苦しい？ 賃金と暮らしの経済学',
