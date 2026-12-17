@@ -9,6 +9,22 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'crane-shop-economics',
+     'file': 'クレーンゲーム専門店の経済学_投稿セット.md',
+     'title': '景品が取れても、なぜ店は続く？ 回遊館から考える費用の経済学',
+     'sourceTitle': '参考動画：回遊館とクレーンゲーム専門店の仕組み',
+     'sourceUrl': 'https://youtu.be/BEDUFmGeJak',
+     'updatedAt': '2026年12月18日',
+     'personal': 'クレーンゲーム専門店の経済学_個人版_インフォグラフィック.png',
+     'studio': 'クレーンゲーム専門店の経済学_スタジオ版_インフォグラフィック.png',
+     'video': 'クレーンゲーム専門店の経済学_個人版_動画.mp4',
+     'poster': 'クレーンゲーム専門店の経済学_個人版_ポスター.png',
+     'videoLabel': '個人版 126秒',
+     'videoDuration': '126秒',
+     'studioVideo': 'クレーンゲーム専門店の経済学_スタジオ版_動画.mp4',
+     'studioPoster': 'クレーンゲーム専門店の経済学_スタジオ版_ポスター.png',
+     'studioVideoLabel': 'スタジオ版 133秒',
+     'studioVideoDuration': '133秒'},
     {'id': 'free-games-economics',
      'file': '無料ゲームと課金の経済学_投稿セット.md',
      'title': '無料ゲームは、どう成り立つ？ 課金と選択の経済学',
