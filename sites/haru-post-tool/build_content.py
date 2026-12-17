@@ -9,6 +9,22 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'wages-living-economics',
+     'file': '給料と暮らしの経済学_投稿セット.md',
+     'title': '給料が増えても、なぜ苦しい？ 賃金と暮らしの経済学',
+     'sourceTitle': '参考動画：日本の賃金と暮らし',
+     'sourceUrl': 'https://youtu.be/JSr29wC1aqM',
+     'updatedAt': '2026年12月17日',
+     'personal': '給料と暮らしの経済学_個人版_インフォグラフィック.png',
+     'studio': '給料と暮らしの経済学_スタジオ版_インフォグラフィック.png',
+     'video': '給料と暮らしの経済学_個人版_動画.mp4',
+     'poster': '給料と暮らしの経済学_個人版_ポスター.png',
+     'videoLabel': '個人版 123秒',
+     'videoDuration': '123秒',
+     'studioVideo': '給料と暮らしの経済学_スタジオ版_動画.mp4',
+     'studioPoster': '給料と暮らしの経済学_スタジオ版_ポスター.png',
+     'studioVideoLabel': 'スタジオ版 129秒',
+     'studioVideoDuration': '129秒'},
     {'id': 'iris-experience-innovation',
      'file': '経験を価値に変える_投稿セット.md',
      'title': '経験が、次の価値になる。アイリスオーヤマと人材の経済学',
