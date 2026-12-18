@@ -9,6 +9,22 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'sega-reorientation',
+     'file': 'セガの転換とIPの経済学_投稿セット.md',
+     'title': 'ゲーム機をやめて、ゲームを広げた――セガの転換とIPの経済学',
+     'sourceTitle': '参考動画：セガの家庭用ハード撤退と事業転換',
+     'sourceUrl': 'https://youtu.be/QT3XjuXdMxQ',
+     'updatedAt': '2026年12月18日',
+     'personal': 'セガの転換とIPの経済学_個人版_インフォグラフィック.png',
+     'studio': 'セガの転換とIPの経済学_スタジオ版_インフォグラフィック.png',
+     'video': 'セガの転換とIPの経済学_個人版_動画.mp4',
+     'poster': 'セガの転換とIPの経済学_個人版_ポスター.png',
+     'videoLabel': '個人版 122秒',
+     'videoDuration': '122秒',
+     'studioVideo': 'セガの転換とIPの経済学_スタジオ版_動画.mp4',
+     'studioPoster': 'セガの転換とIPの経済学_スタジオ版_ポスター.png',
+     'studioVideoLabel': 'スタジオ版 131秒',
+     'studioVideoDuration': '131秒'},
     {'id': 'toyoko-stable-pricing',
      'file': '東横インの価格と信頼の経済学_投稿セット.md',
      'title': '高く売れる日も、急に上げない理由――東横インの価格と信頼の経済学',
