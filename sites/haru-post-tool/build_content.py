@@ -9,6 +9,22 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'delivery-contract-economics',
+     'file': '宅配取引の採算と選択肢_投稿セット.md',
+     'title': '荷物が増えても、利益は増える？――宅配取引の採算と選択肢',
+     'sourceTitle': '参考動画：佐川急便と大口EC取引の見直し',
+     'sourceUrl': 'https://youtu.be/qUzt080C7zc',
+     'updatedAt': '2026年12月19日',
+     'personal': '宅配取引の採算と選択肢_個人版_インフォグラフィック.png',
+     'studio': '宅配取引の採算と選択肢_スタジオ版_インフォグラフィック.png',
+     'video': '宅配取引の採算と選択肢_個人版_動画.mp4',
+     'poster': '宅配取引の採算と選択肢_個人版_ポスター.png',
+     'videoLabel': '個人版 135秒',
+     'videoDuration': '135秒',
+     'studioVideo': '宅配取引の採算と選択肢_スタジオ版_動画.mp4',
+     'studioPoster': '宅配取引の採算と選択肢_スタジオ版_ポスター.png',
+     'studioVideoLabel': 'スタジオ版 143秒',
+     'studioVideoDuration': '143秒'},
     {'id': 'sega-reorientation',
      'file': 'セガの転換とIPの経済学_投稿セット.md',
      'title': 'ゲーム機をやめて、ゲームを広げた――セガの転換とIPの経済学',
