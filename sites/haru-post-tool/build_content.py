@@ -9,6 +9,22 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'toyoko-stable-pricing',
+     'file': '東横インの価格と信頼の経済学_投稿セット.md',
+     'title': '高く売れる日も、急に上げない理由――東横インの価格と信頼の経済学',
+     'sourceTitle': '参考動画：東横インの原則ワンプライス経営',
+     'sourceUrl': 'https://youtu.be/bvNzQDh4bwU',
+     'updatedAt': '2026年12月18日',
+     'personal': '東横インの価格と信頼の経済学_個人版_インフォグラフィック.png',
+     'studio': '東横インの価格と信頼の経済学_スタジオ版_インフォグラフィック.png',
+     'video': '東横インの価格と信頼の経済学_個人版_動画.mp4',
+     'poster': '東横インの価格と信頼の経済学_個人版_ポスター.png',
+     'videoLabel': '個人版 127秒',
+     'videoDuration': '127秒',
+     'studioVideo': '東横インの価格と信頼の経済学_スタジオ版_動画.mp4',
+     'studioPoster': '東横インの価格と信頼の経済学_スタジオ版_ポスター.png',
+     'studioVideoLabel': 'スタジオ版 136秒',
+     'studioVideoDuration': '136秒'},
     {'id': 'crane-shop-economics',
      'file': 'クレーンゲーム専門店の経済学_投稿セット.md',
      'title': '景品が取れても、なぜ店は続く？ 回遊館から考える費用の経済学',
