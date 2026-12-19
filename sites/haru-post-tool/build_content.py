@@ -9,6 +9,22 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'hoshino-ownership-operation',
+     'file': '星野リゾートの所有と運営の経済学_投稿セット.md',
+     'title': 'ホテルを「持たずに伸ばす」とは？――星野リゾートの所有と運営を分けて考える',
+     'sourceTitle': '参考動画：星野リゾートの所有と運営を分ける経営',
+     'sourceUrl': 'https://youtu.be/_ZPFHVP2Enc',
+     'updatedAt': '2026年12月19日',
+     'personal': '星野リゾートの所有と運営の経済学_個人版_インフォグラフィック.png',
+     'studio': '星野リゾートの所有と運営の経済学_スタジオ版_インフォグラフィック.png',
+     'video': '星野リゾートの所有と運営の経済学_個人版_動画.mp4',
+     'poster': '星野リゾートの所有と運営の経済学_個人版_ポスター.png',
+     'videoLabel': '個人版 145秒',
+     'videoDuration': '145秒',
+     'studioVideo': '星野リゾートの所有と運営の経済学_スタジオ版_動画.mp4',
+     'studioPoster': '星野リゾートの所有と運営の経済学_スタジオ版_ポスター.png',
+     'studioVideoLabel': 'スタジオ版 156秒',
+     'studioVideoDuration': '156秒'},
     {'id': 'kochi-racing-economics',
      'file': '高知競馬の再生と市場の経済学_投稿セット.md',
      'title': '１レースで約８億円。それでも「儲け」は別の話――高知競馬の再生を考える',
