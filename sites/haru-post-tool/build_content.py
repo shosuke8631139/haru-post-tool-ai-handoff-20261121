@@ -9,6 +9,22 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'chateraise-price-quality',
+     'file': 'シャトレーゼの価格と品質の経済学_投稿セット.md',
+     'title': 'お菓子の値段は、材料だけで決まらない――シャトレーゼの「つくって届ける」仕組み',
+     'sourceTitle': '参考動画：シャトレーゼの価格と品質の仕組み',
+     'sourceUrl': 'https://youtu.be/g5RCycNmnO0',
+     'updatedAt': '2026年12月19日',
+     'personal': 'シャトレーゼの価格と品質の経済学_個人版_インフォグラフィック.png',
+     'studio': 'シャトレーゼの価格と品質の経済学_スタジオ版_インフォグラフィック.png',
+     'video': 'シャトレーゼの価格と品質の経済学_個人版_動画.mp4',
+     'poster': 'シャトレーゼの価格と品質の経済学_個人版_ポスター.png',
+     'videoLabel': '個人版 137秒',
+     'videoDuration': '137秒',
+     'studioVideo': 'シャトレーゼの価格と品質の経済学_スタジオ版_動画.mp4',
+     'studioPoster': 'シャトレーゼの価格と品質の経済学_スタジオ版_ポスター.png',
+     'studioVideoLabel': 'スタジオ版 145秒',
+     'studioVideoDuration': '145秒'},
     {'id': 'hoshino-ownership-operation',
      'file': '星野リゾートの所有と運営の経済学_投稿セット.md',
      'title': 'ホテルを「持たずに伸ばす」とは？――星野リゾートの所有と運営を分けて考える',
