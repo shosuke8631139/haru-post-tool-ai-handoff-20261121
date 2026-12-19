@@ -9,6 +9,22 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'kochi-racing-economics',
+     'file': '高知競馬の再生と市場の経済学_投稿セット.md',
+     'title': '１レースで約８億円。それでも「儲け」は別の話――高知競馬の再生を考える',
+     'sourceTitle': '参考動画：高知競馬が１レース約８億円の売得金に至った背景',
+     'sourceUrl': 'https://youtu.be/5npiTg8gxUQ',
+     'updatedAt': '2026年12月19日',
+     'personal': '高知競馬の再生と市場の経済学_個人版_インフォグラフィック.png',
+     'studio': '高知競馬の再生と市場の経済学_スタジオ版_インフォグラフィック.png',
+     'video': '高知競馬の再生と市場の経済学_個人版_動画.mp4',
+     'poster': '高知競馬の再生と市場の経済学_個人版_ポスター.png',
+     'videoLabel': '個人版 152秒',
+     'videoDuration': '152秒',
+     'studioVideo': '高知競馬の再生と市場の経済学_スタジオ版_動画.mp4',
+     'studioPoster': '高知競馬の再生と市場の経済学_スタジオ版_ポスター.png',
+     'studioVideoLabel': 'スタジオ版 165秒',
+     'studioVideoDuration': '165秒'},
     {'id': 'delivery-contract-economics',
      'file': '宅配取引の採算と選択肢_投稿セット.md',
      'title': '荷物が増えても、利益は増える？――宅配取引の採算と選択肢',
