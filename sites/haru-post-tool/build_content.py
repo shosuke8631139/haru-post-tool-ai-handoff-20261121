@@ -9,6 +9,22 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'muse-ai-two-sided-market',
+     'file': '無料AIと二面市場の経済学_投稿セット.md',
+     'title': '無料AIの本当の値段――Museから考える二面市場',
+     'sourceTitle': '参考動画：Amazonが恐れた最強AI。MetaがタダでAIを配るカラクリ',
+     'sourceUrl': 'https://youtu.be/b5yGE5P0yEs',
+     'updatedAt': '2026年12月21日',
+     'personal': '無料AIと二面市場の経済学_個人版_インフォグラフィック.png',
+     'studio': '無料AIと二面市場の経済学_スタジオ版_インフォグラフィック.png',
+     'video': '無料AIと二面市場の経済学_個人版_動画.mp4',
+     'poster': '無料AIと二面市場の経済学_個人版_ポスター.png',
+     'videoLabel': '個人版 144秒',
+     'videoDuration': '144秒',
+     'studioVideo': '無料AIと二面市場の経済学_スタジオ版_動画.mp4',
+     'studioPoster': '無料AIと二面市場の経済学_スタジオ版_ポスター.png',
+     'studioVideoLabel': 'スタジオ版 154秒',
+     'studioVideoDuration': '154秒'},
     {'id': 'coop-weekly-delivery-economics',
      'file': '生協宅配と密度の経済学_投稿セット.md',
      'title': '週１回でも選ばれる理由――生協宅配と密度の経済学',
