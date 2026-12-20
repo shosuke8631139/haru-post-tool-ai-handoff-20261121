@@ -9,6 +9,22 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'coop-weekly-delivery-economics',
+     'file': '生協宅配と密度の経済学_投稿セット.md',
+     'title': '週１回でも選ばれる理由――生協宅配と密度の経済学',
+     'sourceTitle': '参考動画：生協の週１回宅配が選ばれる仕組み',
+     'sourceUrl': 'https://youtu.be/kA2sNgMpjgE',
+     'updatedAt': '2026年12月20日',
+     'personal': '生協宅配と密度の経済学_個人版_インフォグラフィック.png',
+     'studio': '生協宅配と密度の経済学_スタジオ版_インフォグラフィック.png',
+     'video': '生協宅配と密度の経済学_個人版_動画.mp4',
+     'poster': '生協宅配と密度の経済学_個人版_ポスター.png',
+     'videoLabel': '個人版 151秒',
+     'videoDuration': '151秒',
+     'studioVideo': '生協宅配と密度の経済学_スタジオ版_動画.mp4',
+     'studioPoster': '生協宅配と密度の経済学_スタジオ版_ポスター.png',
+     'studioVideoLabel': 'スタジオ版 161秒',
+     'studioVideoDuration': '161秒'},
     {'id': 'demotore-dojo',
      'file': 'デモトレ道場_投稿セット.md',
      'title': 'デモトレ道場：板をダブルクリックで注文できる無料スキャルピング練習ツール',
