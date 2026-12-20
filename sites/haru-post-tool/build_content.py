@@ -9,6 +9,25 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'demotore-dojo',
+     'file': 'デモトレ道場_投稿セット.md',
+     'title': 'デモトレ道場：板をダブルクリックで注文できる無料スキャルピング練習ツール',
+     'sourceTitle': '自作ツール：デモトレ道場（無料・登録なし・ブラウザですぐ遊べる）',
+     'sourceUrl': 'https://itayomi-dojo-scalping.netlify.app/',
+     'sourceLabel': 'デモトレ道場を開く',
+     'updatedAt': '2026年12月20日',
+     'images': [
+         ('板をダブルクリックで注文', 'デモトレ道場_画像1.png'),
+         ('数秒〜数十秒の勝負を何度でも（+200円）', 'デモトレ道場_画像2.png'),
+     ],
+     'video': 'デモトレ道場_ショート動画_30秒.mp4',
+     'poster': 'デモトレ道場_表紙.png',
+     'videoLabel': 'デモトレ道場・紹介リール 30秒版',
+     'videoDuration': '30秒',
+     'studioVideo': 'デモトレ道場_ショート動画_15秒.mp4',
+     'studioPoster': 'デモトレ道場_表紙.png',
+     'studioVideoLabel': 'デモトレ道場・紹介リール 15秒版',
+     'studioVideoDuration': '15秒'},
     {'id': 'katitas-home-reuse',
      'file': 'カチタスの買取再販と空き家の経済学_投稿セット.md',
      'title': '空き家は多いのに、売れる家が足りない？――カチタスの買取再販を考える',
