@@ -9,6 +9,22 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'katitas-home-reuse',
+     'file': 'カチタスの買取再販と空き家の経済学_投稿セット.md',
+     'title': '空き家は多いのに、売れる家が足りない？――カチタスの買取再販を考える',
+     'sourceTitle': '参考動画：カチタスが古い住宅を買い取り再生する仕組み',
+     'sourceUrl': 'https://youtu.be/jMe0t0cVsro',
+     'updatedAt': '2026年12月20日',
+     'personal': 'カチタスの買取再販と空き家の経済学_個人版_インフォグラフィック.png',
+     'studio': 'カチタスの買取再販と空き家の経済学_スタジオ版_インフォグラフィック.png',
+     'video': 'カチタスの買取再販と空き家の経済学_個人版_動画.mp4',
+     'poster': 'カチタスの買取再販と空き家の経済学_個人版_ポスター.png',
+     'videoLabel': '個人版 137秒',
+     'videoDuration': '137秒',
+     'studioVideo': 'カチタスの買取再販と空き家の経済学_スタジオ版_動画.mp4',
+     'studioPoster': 'カチタスの買取再販と空き家の経済学_スタジオ版_ポスター.png',
+     'studioVideoLabel': 'スタジオ版 146秒',
+     'studioVideoDuration': '146秒'},
     {'id': 'chateraise-price-quality',
      'file': 'シャトレーゼの価格と品質の経済学_投稿セット.md',
      'title': 'お菓子の値段は、材料だけで決まらない――シャトレーゼの「つくって届ける」仕組み',
