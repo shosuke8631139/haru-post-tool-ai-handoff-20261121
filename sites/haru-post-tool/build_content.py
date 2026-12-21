@@ -9,6 +9,22 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'saizeriya-factory-store-economics',
+     'file': 'サイゼリヤの工場と店舗の経済学_投稿セット.md',
+     'title': '安さは厨房の外でつくられる――サイゼリヤの工場と店舗の経済学',
+     'sourceTitle': '参考動画：サイゼリヤの厨房に包丁がない理由',
+     'sourceUrl': 'https://youtu.be/g3DXUQJ0ZHg',
+     'updatedAt': '2026年12月21日',
+     'personal': 'サイゼリヤの工場と店舗の経済学_個人版_インフォグラフィック.png',
+     'studio': 'サイゼリヤの工場と店舗の経済学_スタジオ版_インフォグラフィック.png',
+     'video': 'サイゼリヤの工場と店舗の経済学_個人版_動画.mp4',
+     'poster': 'サイゼリヤの工場と店舗の経済学_個人版_ポスター.png',
+     'videoLabel': '個人版 153秒',
+     'videoDuration': '153秒',
+     'studioVideo': 'サイゼリヤの工場と店舗の経済学_スタジオ版_動画.mp4',
+     'studioPoster': 'サイゼリヤの工場と店舗の経済学_スタジオ版_ポスター.png',
+     'studioVideoLabel': 'スタジオ版 163秒',
+     'studioVideoDuration': '163秒'},
     {'id': 'muse-ai-two-sided-market',
      'file': '無料AIと二面市場の経済学_投稿セット.md',
      'title': '無料AIの本当の値段――Museから考える二面市場',
