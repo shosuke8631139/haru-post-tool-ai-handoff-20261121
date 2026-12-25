@@ -9,6 +9,22 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'fujiq-free-entry-pricing',
+     'file': '富士急ハイランドの入園無料と料金設計_投稿セット.md',
+     'title': '入るだけなら０円。それで何が変わった？――富士急ハイランドの料金設計',
+     'sourceTitle': '参考動画：富士急ハイランドの入園無料と料金の仕組み',
+     'sourceUrl': 'https://youtu.be/OLVYTADZVKg',
+     'updatedAt': '2026年12月26日',
+     'personal': '富士急ハイランドの入園無料と料金設計_個人版_インフォグラフィック.png',
+     'studio': '富士急ハイランドの入園無料と料金設計_スタジオ版_インフォグラフィック.png',
+     'video': '富士急ハイランドの入園無料と料金設計_個人版_動画.mp4',
+     'poster': '富士急ハイランドの入園無料と料金設計_個人版_ポスター.png',
+     'videoLabel': '個人版 151秒',
+     'videoDuration': '151秒',
+     'studioVideo': '富士急ハイランドの入園無料と料金設計_スタジオ版_動画.mp4',
+     'studioPoster': '富士急ハイランドの入園無料と料金設計_スタジオ版_ポスター.png',
+     'studioVideoLabel': 'スタジオ版 162秒',
+     'studioVideoDuration': '162秒'},
     {'id': 'chart-tamashii-evolution',
      'file': 'チャート魂_AI制作過程と新旧比較_投稿セット.md',
      'title': 'チャート魂：コードが読めない私が、AIと話し合いながらここまで進化させました',
