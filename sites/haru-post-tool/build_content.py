@@ -9,6 +9,22 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'apple-device-service-economics',
+     'file': 'Appleの製品とサービスの経済学_投稿セット.md',
+     'title': '便利さがつながると、なぜ使い続ける？――Appleの製品とサービスの経済学',
+     'sourceTitle': '参考動画：Appleの製品とサービスが生む経済圏',
+     'sourceUrl': 'https://youtu.be/wk8CSKt9vZ0',
+     'updatedAt': '2026年12月28日',
+     'personal': 'Appleの製品とサービスの経済学_個人版_インフォグラフィック.png',
+     'studio': 'Appleの製品とサービスの経済学_スタジオ版_インフォグラフィック.png',
+     'video': 'Appleの製品とサービスの経済学_個人版_動画.mp4',
+     'poster': 'Appleの製品とサービスの経済学_個人版_ポスター.png',
+     'videoLabel': '個人版 147秒',
+     'videoDuration': '147秒',
+     'studioVideo': 'Appleの製品とサービスの経済学_スタジオ版_動画.mp4',
+     'studioPoster': 'Appleの製品とサービスの経済学_スタジオ版_ポスター.png',
+     'studioVideoLabel': 'スタジオ版 158秒',
+     'studioVideoDuration': '158秒'},
     {'id': 'fujiq-free-entry-pricing',
      'file': '富士急ハイランドの入園無料と料金設計_投稿セット.md',
      'title': '入るだけなら０円。それで何が変わった？――富士急ハイランドの料金設計',
