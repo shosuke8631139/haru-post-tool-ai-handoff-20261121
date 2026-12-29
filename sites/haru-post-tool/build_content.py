@@ -81,6 +81,7 @@ POSTS = [
      'sourceTitle': '参考動画：サイゼリヤの厨房に包丁がない理由',
      'sourceUrl': 'https://youtu.be/g3DXUQJ0ZHg',
      'updatedAt': '2026年12月30日',
+     'imageRevision': 'detailed-20261230',
      'personal': 'サイゼリヤの工場と店舗の経済学_個人版_インフォグラフィック.png',
      'studio': 'サイゼリヤの工場と店舗の経済学_スタジオ版_インフォグラフィック.png',
      'video': 'サイゼリヤの工場と店舗の経済学_個人版_動画.mp4',
@@ -97,6 +98,7 @@ POSTS = [
      'sourceTitle': '参考動画：Amazonが恐れた最強AI。MetaがタダでAIを配るカラクリ',
      'sourceUrl': 'https://youtu.be/b5yGE5P0yEs',
      'updatedAt': '2026年12月30日',
+     'imageRevision': 'detailed-20261230',
      'personal': '無料AIと二面市場の経済学_個人版_インフォグラフィック.png',
      'studio': '無料AIと二面市場の経済学_スタジオ版_インフォグラフィック.png',
      'video': '無料AIと二面市場の経済学_個人版_動画.mp4',
@@ -1250,11 +1252,14 @@ def build_post(config: dict) -> dict:
             shutil.copy2(ROOT / "outputs" / name, post_asset_dir / f"image{i}.png")
             images.append({"label": label, "src": f"assets/{config['id']}/image{i}.png"})
     else:
-        shutil.copy2(ROOT / "outputs" / config["personal"], post_asset_dir / "personal.png")
-        shutil.copy2(ROOT / "outputs" / config["studio"], post_asset_dir / "studio.png")
+        image_suffix = f"-{config['imageRevision']}" if config.get("imageRevision") else ""
+        personal_asset = f"personal{image_suffix}.png"
+        studio_asset = f"studio{image_suffix}.png"
+        shutil.copy2(ROOT / "outputs" / config["personal"], post_asset_dir / personal_asset)
+        shutil.copy2(ROOT / "outputs" / config["studio"], post_asset_dir / studio_asset)
         images = [
-            {"label": "個人アカウント用", "src": f"assets/{config['id']}/personal.png"},
-            {"label": "ダンススタジオ用", "src": f"assets/{config['id']}/studio.png"},
+            {"label": "個人アカウント用", "src": f"assets/{config['id']}/{personal_asset}"},
+            {"label": "ダンススタジオ用", "src": f"assets/{config['id']}/{studio_asset}"},
         ]
 
     videos = []
