@@ -106,7 +106,7 @@ function postPanel(id, title, text, buttonClass = '') {
 function renderSelector(items, selectedId) {
   return `
     <section class="library-card" aria-labelledby="library-title">
-      <label id="library-title" for="post-selector">過去の投稿セットから選ぶ</label>
+      <label id="library-title" for="post-selector">投稿セット一覧（${items.length}件）</label>
       <div class="select-wrap">
         <select id="post-selector">
           ${items.map((item, index) => `
@@ -115,7 +115,18 @@ function renderSelector(items, selectedId) {
             </option>`).join('')}
         </select>
       </div>
-      <p>選ぶと、投稿文・ハッシュタグ・画像がまとめて切り替わります。</p>
+      <p>作品名を検索するか、一覧から選んでください。</p>
+      <input id="library-search" type="search" placeholder="作品名で探す" aria-label="投稿セットを検索" autocomplete="off" />
+      <div class="library-results-head" id="library-results-count">${items.length}件の投稿</div>
+      <div class="library-results" aria-label="投稿セット一覧">
+        ${items.map((item, index) => `
+          <button type="button" class="library-result ${item.id === selectedId ? 'library-result--selected' : ''}"
+            data-library-post="${escapeHtml(item.id)}" aria-current="${item.id === selectedId ? 'true' : 'false'}">
+            <span class="library-result__number">${String(index + 1).padStart(2, '0')}</span>
+            <span>${escapeHtml(item.title)}</span>
+          </button>`).join('')}
+      </div>
+      <p class="library-empty" id="library-empty" hidden>該当する投稿はありません。</p>
     </section>`;
 }
 
@@ -189,12 +200,32 @@ function renderPost(data, allItems) {
       iPhoneはSafariの共有ボタンから「ホーム画面に追加」。AndroidはChromeのメニューから「ホーム画面に追加」を選びます。
     </aside>`;
 
-  document.querySelector('#post-selector').addEventListener('change', (event) => {
-    const next = allItems.find((item) => item.id === event.target.value);
+  const selectPost = (id) => {
+    const next = allItems.find((item) => item.id === id);
     if (!next) return;
     localStorage.setItem('haru-selected-post', next.id);
     renderPost(next, allItems);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  document.querySelector('#post-selector').addEventListener('change', (event) => {
+    selectPost(event.target.value);
+  });
+
+  document.querySelectorAll('[data-library-post]').forEach((button) => {
+    button.addEventListener('click', () => selectPost(button.dataset.libraryPost));
+  });
+
+  document.querySelector('#library-search').addEventListener('input', (event) => {
+    const query = event.target.value.trim().toLocaleLowerCase('ja');
+    let count = 0;
+    document.querySelectorAll('[data-library-post]').forEach((button) => {
+      const matches = button.textContent.toLocaleLowerCase('ja').includes(query);
+      button.hidden = !matches;
+      if (matches) count += 1;
+    });
+    document.querySelector('#library-results-count').textContent = `${count} / ${allItems.length}件の投稿`;
+    document.querySelector('#library-empty').hidden = count !== 0;
   });
 
   document.querySelectorAll('[data-copy]').forEach((button) => {
