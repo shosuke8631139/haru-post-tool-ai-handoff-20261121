@@ -9,6 +9,22 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'railway-town-economics',
+     'file': '鉄道と街づくりの経済学_投稿セット.md',
+     'title': '電車が走ると、街も育つ――鉄道と沿線開発の経済学',
+     'sourceTitle': '参考動画：鉄道会社の運賃・不動産・街づくりのビジネスモデル',
+     'sourceUrl': 'https://youtu.be/ae6Ma7KZrvs',
+     'updatedAt': '2027年1月2日',
+     'personal': '鉄道と街づくりの経済学_個人版_インフォグラフィック.png',
+     'studio': '鉄道と街づくりの経済学_スタジオ版_インフォグラフィック.png',
+     'video': '鉄道と街づくりの経済学_個人版_動画.mp4',
+     'poster': '鉄道と街づくりの経済学_個人版_ポスター.png',
+     'videoLabel': '個人版 135秒',
+     'videoDuration': '135秒',
+     'studioVideo': '鉄道と街づくりの経済学_スタジオ版_動画.mp4',
+     'studioPoster': '鉄道と街づくりの経済学_スタジオ版_ポスター.png',
+     'studioVideoLabel': 'スタジオ版 145秒',
+     'studioVideoDuration': '145秒'},
     {'id': 'home-vs-rent-economics',
      'file': '持ち家と賃貸の経済学_投稿セット.md',
      'title': '家賃は捨て金？ 持ち家は資産？――住まいを選ぶ経済学',
