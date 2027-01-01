@@ -9,6 +9,22 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'home-vs-rent-economics',
+     'file': '持ち家と賃貸の経済学_投稿セット.md',
+     'title': '家賃は捨て金？ 持ち家は資産？――住まいを選ぶ経済学',
+     'sourceTitle': '参考動画：「持ち家は資産」という嘘。経済学で見るマイホームの真実',
+     'sourceUrl': 'https://youtu.be/MDr21EHKOgw',
+     'updatedAt': '2027年1月2日',
+     'personal': '持ち家と賃貸の経済学_個人版_インフォグラフィック.png',
+     'studio': '持ち家と賃貸の経済学_スタジオ版_インフォグラフィック.png',
+     'video': '持ち家と賃貸の経済学_個人版_動画.mp4',
+     'poster': '持ち家と賃貸の経済学_個人版_ポスター.png',
+     'videoLabel': '個人版 150秒',
+     'videoDuration': '150秒',
+     'studioVideo': '持ち家と賃貸の経済学_スタジオ版_動画.mp4',
+     'studioPoster': '持ち家と賃貸の経済学_スタジオ版_ポスター.png',
+     'studioVideoLabel': 'スタジオ版 160秒',
+     'studioVideoDuration': '160秒'},
     {'id': 'apple-device-service-economics',
      'file': 'Appleの製品とサービスの経済学_投稿セット.md',
      'title': '便利さがつながると、なぜ使い続ける？――Appleの製品とサービスの経済学',
