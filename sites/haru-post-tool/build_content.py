@@ -9,6 +9,22 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'nintendo-price-trust-economics',
+     'file': '任天堂の価格と信頼_投稿セット.md',
+     'title': '値段より、遊ぶ理由。――任天堂の価格と信頼の経済学',
+     'sourceTitle': '参考動画：任天堂がゲームを安売りしない本当の理由',
+     'sourceUrl': 'https://youtu.be/3W_7VJecv50',
+     'updatedAt': '2027年1月2日',
+     'personal': '任天堂の価格と信頼_個人版_インフォグラフィック.png',
+     'studio': '任天堂の価格と信頼_スタジオ版_インフォグラフィック.png',
+     'video': '任天堂の価格と信頼_個人版_動画.mp4',
+     'poster': '任天堂の価格と信頼_個人版_ポスター.png',
+     'videoLabel': '個人版 115秒',
+     'videoDuration': '115秒',
+     'studioVideo': '任天堂の価格と信頼_スタジオ版_動画.mp4',
+     'studioPoster': '任天堂の価格と信頼_スタジオ版_ポスター.png',
+     'studioVideoLabel': 'スタジオ版 123秒',
+     'studioVideoDuration': '123秒'},
     {'id': 'hidden-costs-island-economics',
      'file': 'うまい話と見えない費用_投稿セット.md',
      'title': 'うまい話の裏で、誰が払う？――物語から考える経済学',
