@@ -9,6 +9,22 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'hidden-costs-island-economics',
+     'file': 'うまい話と見えない費用_投稿セット.md',
+     'title': 'うまい話の裏で、誰が払う？――物語から考える経済学',
+     'sourceTitle': '参考動画：ちいかわ島編を経済学で読む考察',
+     'sourceUrl': 'https://youtu.be/pIQ6ne-q2es',
+     'updatedAt': '2027年1月2日',
+     'personal': 'うまい話と見えない費用_個人版_インフォグラフィック.png',
+     'studio': 'うまい話と見えない費用_スタジオ版_インフォグラフィック.png',
+     'video': 'うまい話と見えない費用_個人版_動画.mp4',
+     'poster': 'うまい話と見えない費用_個人版_ポスター.png',
+     'videoLabel': '個人版 137秒',
+     'videoDuration': '137秒',
+     'studioVideo': 'うまい話と見えない費用_スタジオ版_動画.mp4',
+     'studioPoster': 'うまい話と見えない費用_スタジオ版_ポスター.png',
+     'studioVideoLabel': 'スタジオ版 147秒',
+     'studioVideoDuration': '147秒'},
     {'id': 'railway-town-economics',
      'file': '鉄道と街づくりの経済学_投稿セット.md',
      'title': '電車が走ると、街も育つ――鉄道と沿線開発の経済学',
