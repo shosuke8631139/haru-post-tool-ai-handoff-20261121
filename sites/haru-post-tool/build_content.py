@@ -9,6 +9,22 @@ ASSET_DIR = OUTPUT_DIR / "assets"
 OUTPUT = OUTPUT_DIR / "content.json"
 
 POSTS = [
+    {'id': 'points-real-value-economics',
+     'file': 'ポイ活の実質収支_投稿セット.md',
+     'title': 'ポイントより、手元に残るもの。――ポイ活の実質収支',
+     'sourceTitle': '参考動画：ポイ活民の末路、時給12円で搾取される「貧乏脳」の正体',
+     'sourceUrl': 'https://youtu.be/IzRl0xyWkDA',
+     'updatedAt': '2027年1月2日',
+     'personal': 'ポイ活の実質収支_個人版_インフォグラフィック.png',
+     'studio': 'ポイ活の実質収支_スタジオ版_インフォグラフィック.png',
+     'video': 'ポイ活の実質収支_個人版_動画.mp4',
+     'poster': 'ポイ活の実質収支_個人版_ポスター.png',
+     'videoLabel': '個人版 104秒',
+     'videoDuration': '104秒',
+     'studioVideo': 'ポイ活の実質収支_スタジオ版_動画.mp4',
+     'studioPoster': 'ポイ活の実質収支_スタジオ版_ポスター.png',
+     'studioVideoLabel': 'スタジオ版 110秒',
+     'studioVideoDuration': '110秒'},
     {'id': 'nintendo-price-trust-economics',
      'file': '任天堂の価格と信頼_投稿セット.md',
      'title': '値段より、遊ぶ理由。――任天堂の価格と信頼の経済学',
